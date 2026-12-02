@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; media-src 'self' blob:; frame-src https://drive.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Digital Citizenship · Grade 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --paper: #f6f4ef; --white: #fff; --ink: #1d2330; --ink-2: #4a5263; --muted: #7d8494; --rule: #dcd7cc; --rule-2: #ebe7de;
+  --navy: #1f3a5f; --navy-2: #2c4f7c; --gold: #b8892a; --gold-bg: #f6efdd;
+  --green: #2f6b4f; --green-bg: #e7f0ea; --red: #a8322d; --red-bg: #f7e6e4; --amber: #8a5a00; --amber-bg: #fbf1dc;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", "Segoe UI", Roboto, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--paper); }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); margin: 0; line-height: 1.2; letter-spacing: -.01em; }
+h1 { font-size: clamp(28px, 4vw, 38px); } h2 { font-size: 23px; } h3 { font-size: 18px; }
+p { margin: 0 0 12px; }
+a { color: var(--navy-2); text-underline-offset: 2px; }
+button { font-family: inherit; }
+
+/* masthead */
+.top { background: var(--white); border-bottom: 1px solid var(--rule); }
+.top-in { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.brand b { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.brand span { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.top-right { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.top-right .who { color: var(--ink-2); text-align: right; line-height: 1.3; } .top-right .who b { color: var(--ink); font-weight: 600; }
+.focusbar { background: var(--navy); color: #e8edf5; font-size: 13.5px; }
+.focusbar .in { max-width: 1120px; margin: 0 auto; padding: 7px 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.focusbar b { color: #fff; } .focusbar .warn { color: #ffd9a8; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 36px 24px 56px; flex: 1; }
+.foot { border-top: 1px solid var(--rule); color: var(--muted); font-size: 12.5px; }
+.foot .in { max-width: 1120px; margin: 0 auto; padding: 16px 24px 24px; }
+
+/* type helpers */
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.lede { font-size: 18px; color: var(--ink-2); max-width: 680px; margin-top: 10px; }
+.muted { color: var(--muted); } .small { font-size: 13.5px; } .mono { font-family: var(--mono); }
+.mt { margin-top: 16px; } .mt-s { margin-top: 8px; } .mt-l { margin-top: 36px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .between { justify-content: space-between; } .right { justify-content: flex-end; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 28px 0; }
+.center { text-align: center; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 600; font-size: 15px; padding: 10px 18px; border-radius: 4px; cursor: pointer; text-decoration: none; line-height: 1.2; }
+.btn:hover:not(:disabled) { background: var(--navy-2); border-color: var(--navy-2); }
+.btn.line { background: var(--white); color: var(--navy); border-color: var(--rule); }
+.btn.line:hover:not(:disabled) { border-color: var(--navy); background: var(--white); }
+.btn.red { background: var(--red); border-color: var(--red); } .btn.red:hover:not(:disabled) { background: #8e2925; }
+.btn.sm { font-size: 13.5px; padding: 6px 12px; }
+.btn.link { background: none; border: 0; color: var(--navy-2); padding: 0; text-decoration: underline; font-weight: 600; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.back { display: inline-block; font-size: 14px; color: var(--ink-2); text-decoration: none; margin-bottom: 18px; } .back:hover { color: var(--navy); text-decoration: underline; }
+.input, select.input, textarea.input { width: 100%; font: inherit; font-size: 15.5px; color: var(--ink); background: var(--white); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; }
+.input:focus { outline: 2px solid var(--navy-2); outline-offset: -1px; border-color: var(--navy-2); }
+textarea.input { min-height: 120px; resize: vertical; line-height: 1.55; }
+.field { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+.field > label, .field > .lbl { font-weight: 600; font-size: 15px; }
+.hint { font-size: 13px; color: var(--muted); } .err { font-size: 13px; color: var(--red); font-weight: 600; }
+.field.bad .input { border-color: var(--red); }
+.status { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.status.done { color: var(--green); } .status.ret { color: var(--red); } .status.open { color: var(--amber); } .status.lock { color: var(--muted); }
+.msg { border-left: 3px solid var(--navy); background: var(--white); padding: 12px 14px; font-size: 14.5px; margin-top: 16px; }
+.msg.good { border-color: var(--green); background: var(--green-bg); } .msg.bad { border-color: var(--red); background: var(--red-bg); } .msg.warn { border-color: var(--gold); background: var(--amber-bg); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 4px; font-size: 14.5px; z-index: 900; max-width: calc(100% - 32px); }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--rule); border-top-color: var(--navy); border-radius: 50%; animation: spin .8s linear infinite; display: inline-block; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.overlay { position: fixed; inset: 0; background: rgba(20, 24, 33, .5); z-index: 400; display: grid; place-items: center; padding: 16px; }
+.modal { background: var(--white); border-radius: 6px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 26px; border: 1px solid var(--rule); }
+.modal.wide { max-width: 900px; }
+.modal h2 { font-size: 21px; }
+
+/* auth */
+.auth { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; max-width: 960px; margin: 10px auto 0; }
+.auth-intro h1 { font-size: clamp(32px, 4.6vw, 46px); }
+.auth-intro ol { padding-left: 20px; color: var(--ink-2); margin: 18px 0 0; } .auth-intro li { margin: 8px 0; }
+.panel { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 26px; }
+.seg { display: flex; border-bottom: 1px solid var(--rule); gap: 22px; margin-bottom: 4px; }
+.seg button { background: none; border: 0; padding: 10px 0; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.seg button.on { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* home */
+.home { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.toc { border-top: 2px solid var(--ink); margin-top: 26px; }
+.toc-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit; }
+a.toc-row:hover { background: var(--white); }
+.toc-row .n { font-family: var(--serif); font-size: 34px; color: var(--gold); line-height: 1; }
+.toc-row.locked .n, .toc-row.locked h3 { color: var(--muted); }
+.toc-row h3 { font-size: 19px; } .toc-row p { margin: 3px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.side { border-left: 1px solid var(--rule); padding-left: 28px; font-size: 14.5px; color: var(--ink-2); }
+.side h3 { font-size: 15px; font-family: var(--sans); font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
+.side .big { font-family: var(--serif); font-size: 40px; color: var(--ink); line-height: 1; margin: 6px 0 4px; }
+.meter { height: 4px; background: var(--rule-2); margin-top: 10px; } .meter i { display: block; height: 100%; background: var(--gold); }
+
+/* lesson */
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.lesson-head { border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 8px; }
+.lesson-head .q { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-2); margin-top: 12px; }
+.prose h2 { margin-top: 34px; font-size: 22px; }
+.prose ol, .prose ul { padding-left: 22px; } .prose li { margin: 6px 0; }
+.prose p { color: var(--ink-2); }
+dl.vocab { margin: 14px 0 0; } dl.vocab dt { font-weight: 700; margin-top: 14px; } dl.vocab dd { margin: 2px 0 0; color: var(--ink-2); }
+.rail { position: sticky; top: 24px; }
+.rail-box { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; }
+.rail-box + .rail-box { margin-top: 16px; }
+.rail-box h3 { font-family: var(--sans); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); font-weight: 700; margin-bottom: 8px; }
+.req { list-style: none; padding: 0; margin: 0; }
+.req li { border-top: 1px solid var(--rule-2); padding: 12px 0; } .req li:first-child { border-top: 0; padding-top: 4px; }
+.req a { font-weight: 600; text-decoration: none; color: var(--ink); display: block; } .req a:hover { color: var(--navy-2); text-decoration: underline; }
+.req small { display: block; color: var(--muted); font-size: 12.5px; }
+.files a { display: block; font-size: 14.5px; padding: 4px 0; }
+
+/* worksheet */
+.sheet { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 32px 36px; margin-top: 22px; max-width: 820px; }
+.sheet .sec { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule-2); } .sheet .sec:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.sheet .sec h3 { font-size: 17px; }
+.passage { border-left: 3px solid var(--gold); background: var(--gold-bg); padding: 12px 16px; margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+.qnum { font-family: var(--serif); font-weight: 600; color: var(--gold); margin-right: 6px; }
+.choices { display: flex; flex-direction: column; gap: 6px; }
+.choices.inline { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+.choices label { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; cursor: pointer; }
+.choices input { margin-top: 4px; accent-color: var(--navy); width: 16px; height: 16px; flex: none; }
+.grid-q { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.grid-q th { font-weight: 600; font-size: 13px; color: var(--ink-2); text-align: center; padding: 6px; border-bottom: 1px solid var(--rule); }
+.grid-q td { padding: 9px 6px; border-bottom: 1px solid var(--rule-2); } .grid-q td.c { text-align: center; width: 84px; }
+.grid-q input { accent-color: var(--navy); width: 17px; height: 17px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.wc { font-size: 12px; color: var(--muted); text-align: right; }
+.submitbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--rule); margin-top: 30px; padding-top: 18px; }
+.answers dt { font-weight: 600; margin-top: 16px; font-size: 14.5px; } .answers dd { margin: 4px 0 0; color: var(--ink-2); white-space: pre-wrap; border-left: 2px solid var(--rule); padding-left: 12px; }
+.answers .pas { margin-top: 18px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); font-weight: 700; }
+
+/* final */
+.topic { font-family: var(--serif); font-size: clamp(26px, 4.4vw, 40px); line-height: 1.2; min-height: 100px; display: grid; place-items: center; text-align: center; padding: 20px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-top: 10px; }
+.topic.spin { color: var(--muted); }
+.cam { position: relative; background: #11151d; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; margin-top: 20px; }
+.cam video { width: 100%; height: 100%; object-fit: cover; display: block; } .cam video.mirror { transform: scaleX(-1); }
+.cam .live { position: absolute; top: 12px; left: 12px; background: var(--red); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 3px; letter-spacing: .04em; }
+.clock { font-family: var(--mono); font-size: 28px; }
+.bar { height: 4px; background: var(--rule-2); } .bar i { display: block; height: 100%; width: 0; background: var(--navy); }
+
+/* admin */
+.tabs-line { display: flex; gap: 22px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.tabs-line button { background: none; border: 0; padding: 10px 0; font-size: 14.5px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs-line button.on { color: var(--ink); border-bottom-color: var(--gold); }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pills button { background: var(--white); border: 1px solid var(--rule); border-radius: 3px; padding: 5px 11px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--ink-2); }
+.pills button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); margin: 22px 0; }
+.figures div { padding: 14px 16px; border-left: 1px solid var(--rule); } .figures div:first-child { border-left: 0; padding-left: 0; }
+.figures b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1.1; }
+.figures span { font-size: 12.5px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--white); }
+.tbl th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); font-weight: 700; padding: 10px; border-bottom: 1px solid var(--ink); white-space: nowrap; background: var(--paper); }
+.tbl td { padding: 10px; border-bottom: 1px solid var(--rule-2); vertical-align: middle; }
+.tbl tr.locked td { background: #fbf3f2; }
+.marks { display: flex; gap: 3px; font-family: var(--mono); font-size: 12px; }
+.marks span { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--rule); color: var(--muted); border-radius: 2px; }
+.marks .done { background: var(--green); color: #fff; border-color: var(--green); } .marks .part { background: var(--gold-bg); color: var(--amber); border-color: #e6d3a3; } .marks .ret { background: var(--red); color: #fff; border-color: var(--red); }
+.on-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; }
+.menu-wrap { position: relative; display: inline-block; }
+.menu { position: absolute; right: 0; top: calc(100% + 4px); background: var(--white); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.12); padding: 4px; z-index: 50; min-width: 200px; }
+.menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 12px; font-size: 14px; cursor: pointer; color: var(--ink); border-radius: 3px; }
+.menu button:hover { background: var(--paper); } .menu button.danger { color: var(--red); }
+.vid { border: 1px solid var(--rule); background: var(--white); }
+.vid iframe, .vid .ph { width: 100%; aspect-ratio: 16/9; border: 0; display: grid; place-items: center; background: #11151d; color: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
+.vid .m { padding: 10px 12px; font-size: 14px; }
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pw { font-family: var(--mono); font-size: 26px; letter-spacing: .08em; text-align: center; padding: 14px; border: 1px dashed var(--gold); background: var(--gold-bg); user-select: all; }
+.work-task { border-top: 1px solid var(--rule-2); padding: 12px 0; }
+
+/* lock & focus screens */
+.lockscreen, .gate { position: fixed; inset: 0; z-index: 800; background: #141a26; color: #e8ebf1; display: grid; place-items: center; padding: 24px; }
+.gate { z-index: 700; background: rgba(20, 26, 38, .97); }
+.lock-box { max-width: 480px; text-align: center; }
+.lock-box h2 { color: #fff; font-size: 28px; margin-bottom: 10px; }
+.lock-box p { color: #b9c1d0; font-size: 16.5px; }
+.lock-box .sym { width: 56px; height: 56px; margin: 0 auto 16px; border: 2px solid #b9c1d0; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 26px; color: #fff; }
+.lock-box .btn { margin-top: 10px; background: #fff; color: var(--ink); border-color: #fff; }
+
+/* exam mode: nothing selectable outside answer boxes */
+body.focus, body.focus * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.focus input, body.focus textarea { -webkit-user-select: text; user-select: text; }
+
+@media (max-width: 860px) {
+  .auth, .home, .lesson { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
+  .rail { position: static; }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figures div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cards3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .top-in, .wrap, .focusbar .in, .foot .in { padding-left: 16px; padding-right: 16px; }
+  .brand span, .top-right .who { display: none; }
+  .sheet { padding: 22px 18px; } .two { grid-template-columns: minmax(0, 1fr); }
+  .toc-row { grid-template-columns: 36px minmax(0, 1fr); } .toc-row .n { font-size: 26px; } .toc-row > :last-child { grid-column: 2; }
+  .grid-q td.c { width: 52px; }
+}
+
+</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f3a5f'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%23f6efdd'%3EDC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top"><div class="top-in">
+    <a class="brand" href="#home"><b>Digital Citizenship</b><span>Grade 8 · Mr. Gilbert</span></a>
+    <div class="top-right" id="topRight"></div>
+  </div></header>
+  <div class="focusbar" id="focusBar" hidden><div class="in"><span><b>Focus mode is on.</b> Stay on this page — leaving it, switching tabs or exiting full screen is recorded.</span><span id="focusCount"></span></div></div>
+  <main id="view" class="wrap"></main>
+  <footer class="foot"><div class="in">Lesson content adapted from Common Sense Education (commonsense.org/education), shareable with attribution for noncommercial use.</div></footer>
+  <div id="gate" class="gate" hidden><div class="lock-box"><div class="sym">!</div><h2 id="gateTitle">Full screen is required</h2><p id="gateText">Lessons and tasks open in full screen. Press the button to continue.</p><button class="btn" id="gateBtn">Continue in full screen</button></div></div>
+  <div id="lockScreen" class="lockscreen" hidden><div class="lock-box"><div class="sym">||</div><h2>Your screen is locked</h2><p id="lockText">Mr. Gilbert has paused your screen. Please look up and listen.</p><p class="small" style="color:#8e97a8">This page will unlock by itself when your teacher allows it.</p></div></div>
+  <script>/* config.js */
+/* =====================================================================
+   DIGITAL CITIZENSHIP · GRADE 8 — SETTINGS
+   ===================================================================== */
+window.CONFIG = {
+  /* Paste your Google Apps Script Web App URL here (it ends in /exec). */
+  API_URL: "PASTE_YOUR_WEB_APP_URL_HERE",
+
+  ADMIN_EMAIL: "gilbertmtanofficial@gmail.com",
+  STUDENT_DOMAIN: "stu.vinschool.edu.vn",
+  CLASSES: ["8B01", "8B02", "8B03", "8B04", "8B05", "8B06", "8B07", "8B08"],
+  TEACHER: "Mr. Gilbert",
+
+  /* Folder (next to index.html) holding the original PDFs. Leave as is. */
+  MATERIALS: "materials/",
+
+  /* Final video task */
+  VIDEO_SECONDS: 90,
+
+  /* How often a student's screen checks for lock/unlock (seconds). */
+  POLL_SECONDS: 15
+};
+
+</script>
+  <script>/* lessons.js */
+/* Lesson content and online worksheets — adapted from Common Sense Education
+   Digital Citizenship Grade 8 (commonsense.org/education).
+   Shareable with attribution for noncommercial use. Remixing is permitted.
+
+   Field types: text, area (minWords), radio (options), checks (options), scale (rows + options),
+   select (options), info (text only). Add  optional: true  to make a field optional. */
+window.LESSONS = [
+{
+  id: "L1", num: 1, title: "Digital Media and Your Brain", color: "#3b6fd8", icon: "🧠",
+  question: "How does digital media try to hook you, and what can you do about it?",
+  objectives: [
+    "Explore ways that different types of digital media are, and aren't, designed to help us make good media choices.",
+    "Reflect on how digital media is designed to either help or hinder the addition of meaning and value in our lives.",
+    "Think about how to develop good, healthy habits when using digital media."
+  ],
+  vocab: [
+    ["Habit", "Something we do automatically without thinking."],
+    ["Addictive design", "Features or aspects of a device or app that are intended to hook the user into frequent use."],
+    ["Feedback loop", "A response to something you do or post online that causes your brain to experience a temporary moment of pleasure."],
+    ["Humane design", "Features or aspects of a device or app that prioritise what's good for people's lives."]
+  ],
+  sections: [
+    { h: "Think about it", p: "Some apps are built to help you, and some are built to keep you scrolling. Autoplay, endless feeds, streaks and constant notifications are designed to bring you back again and again. Other features — like Do Not Disturb, screen-time goals and choosing your own alerts — put you in control." },
+    { h: "Discuss", list: ["What media habits do teens talk about?", "Which features of design hook them?", "Do their media habits add value and meaning to their lives? Why?"] },
+    { h: "Humane or brain drain?", p: "For any app you use a lot, sort its features into humane design (helps you) and addictive design (hooks you). Then make rules to keep yourself in control." }
+  ],
+  files: { slides: "L1-slides.pdf", worksheet: "L1-worksheet.pdf", homework: "L1-homework.pdf" },
+  tasks: [
+    { id: "L1-WS", kind: "Worksheet", title: "Humane or a Brain Drain?", intro: "Read each app description. Find the humane design features, then answer the questions.",
+      fields: [
+        { type: "info", title: "Part 1 · Sam's app", text: "Sam downloaded a meditation app to help him mentally prepare for soccer games. The app allows Sam to choose whether he would like alerts and how many he wants each day. The alerts suggest tips for relaxing and focusing based on Sam's goals. They suggest things he can do on his own, like taking five deep breaths to relax or doing stretches to relieve stress." },
+        { id: "sam_features", type: "area", label: "Which features of Sam's app are examples of humane design? (Write the phrases you would highlight.)", minWords: 5 },
+        { id: "sam_value", type: "area", label: "Would this app add value or meaning to Sam's life? Why, or why not?", minWords: 10 },
+        { type: "info", title: "Part 1 · Lisa's app", text: "Lisa uses a messaging app to chat with her friends. When Lisa is doing homework, she uses the Do Not Disturb setting on the app. It blocks alerts during times Lisa sets. Her friends receive a message letting them know she is not available until her chosen end time. The app also keeps track of how many minutes Lisa is using it. She can check the app at the end of each day to see her total screen time. She can also set goals to help her use the app more or less. Lisa can win badges for meeting those time limit goals." },
+        { id: "lisa_features", type: "area", label: "Which features of Lisa's app are examples of humane design?", minWords: 5 },
+        { id: "lisa_value", type: "area", label: "Would this app add value or meaning to Lisa's life? Why, or why not?", minWords: 10 },
+        { type: "info", title: "Part 2 · Your own app", text: "Choose a device, app or website that you spend a lot of time using. Sort its features into humane design and addictive design." },
+        { id: "app_name", type: "text", label: "Name of the device, app or website" },
+        { id: "humane", type: "area", label: "Humane design features (one per line)", minWords: 4, half: true },
+        { id: "addictive", type: "area", label: "Addictive design features (one per line)", minWords: 4, half: true },
+        { id: "rule_social", type: "text", label: "Guideline 1 — social media" },
+        { id: "rule_gaming", type: "text", label: "Guideline 2 — gaming" },
+        { id: "rule_video", type: "text", label: "Guideline 3 — video" }
+      ] },
+    { id: "L1-HW", kind: "Homework", title: "In Balance with Bedtime (family activity)", intro: "Do this with one or more family members. Read the checklist together and tick the statements that are true for your family.",
+      fields: [
+        { id: "family", type: "text", label: "Who did you do this activity with? (e.g. Mum, older brother)" },
+        { id: "checklist", type: "checks", label: "In Balance with Bedtime checklist — tick what is true for your family", optionalChecks: true, options: [
+          "We try to get a full night's sleep (around eight hours) even when we have lots of text, email or social media notifications.",
+          "We use an app or device settings to avoid blue light if we're using a device right before bedtime.",
+          "We stop using devices about an hour before bedtime.",
+          "We keep devices out of the bedroom and/or shut them off at bedtime.",
+          "We use device settings or parental controls to shut off devices at bedtime."] },
+        { id: "balance", type: "area", label: "Do you think your family's media habits are in balance around sleep? Explain.", minWords: 10 },
+        { id: "change", type: "area", label: "What change (if any) will your family make? Why?", minWords: 8 }
+      ] }
+  ]
+},
+{
+  id: "L2", num: 2, title: "Being Aware of What You Share", color: "#0f9d8a", icon: "🔒",
+  question: "How can you protect your privacy when you're online?",
+  objectives: [
+    "Reflect on the concept of privacy, including what you feel comfortable sharing and with which people.",
+    "Analyse different ways that advertisers collect information about users to send them targeted ads.",
+    "Identify strategies for protecting your privacy, including opting out of specific features and analysing app or website privacy policies."
+  ],
+  vocab: [
+    ["Privacy", "Protection from being observed or tracked by others, including the government, the public, or selected individuals or groups."],
+    ["Cookies", "Small text files placed on your device by the sites you visit that collect information about your device and your activity."],
+    ["Privacy settings", "Choices a website or app might give you about what information is visible to other users and third parties."],
+    ["Opt out", "To choose to not participate in something."],
+    ["Privacy policy", "A legal document that an app or website must provide that describes what user information they collect and how they use it."],
+    ["Terms of service", "A legal document that describes the rules the company and users must obey when they use the app or website."]
+  ],
+  sections: [
+    { h: "Tips for protecting your privacy", list: ["Turn off cookies in your browser settings.", "Review the app's privacy settings and opt out of any sharing options you're not comfortable with.", "Review the privacy policy and terms of service and use ASK to analyse how using the app will affect your privacy."] },
+    { h: "Use ASK before you sign up", list: ["A — Accessed: What will be accessed?", "S — Shared: What will be shared with other people or companies?", "K — Known: What could be known about me if I use this?"] }
+  ],
+  files: { slides: "L2-slides.pdf", worksheet: "L2-worksheet.pdf", homework: "L2-homework.pdf" },
+  tasks: [
+    { id: "L2-WS", kind: "Worksheet", title: "Ad Detective", intro: "Read the scenario and answer the questions.",
+      fields: [
+        { type: "info", title: "Keet's shoes", text: "Keet was riding the bus and saw a man wearing a new pair of shoes from his favourite brand. He liked them but thought they'd look better in black. When he got home, he went online and found them in black at an online store, Zaps. They were pretty expensive, so he decided to post a picture of them on his social media account to see what his friends would think. The next day, he started seeing ads for the exact shoes and for the online store he had visited. He saw the ads appear when he typed in a search, when he went to his favourite news site, and when he was scrolling through his social media feed. At first he thought it might've just been a coincidence, but when it kept happening, he started to wonder, why am I seeing this everywhere?" },
+        { id: "q1", type: "area", label: "1. How did the advertising company know he was interested in those shoes? Or in that store?", minWords: 12 },
+        { id: "q2", type: "area", label: "2. If Keet didn't want to be tracked by the advertising company, what could he have done differently?", minWords: 12 },
+        { id: "q3", type: "area", label: "3. Are you OK with using apps or websites that collect and share information about you? Does it matter what information they collect, or whom it gets shared with? Why, or why not?", minWords: 15 }
+      ] },
+    { id: "L2-HW", kind: "Homework", title: "Privacy & Security (family activity)", intro: "With a family member, look at these online activities that often collect personal information. Talk about which ones you've done and what information they might take.",
+      fields: [
+        { id: "family", type: "text", label: "Who did you do this activity with?" },
+        { id: "done", type: "scale", label: "Have you (or your family) done these?", options: ["Yes", "Not sure", "No"], rows: [
+          "Taking an online personality quiz (e.g. \"Which Hogwarts house are you?\")",
+          "Taking online surveys that offer free gifts (e.g. \"Answer a few questions to get a $25 gift card!\")",
+          "Using social media accounts to sign up for new services or websites",
+          "Downloading an app that only works if you let it access your contacts and location",
+          "Clicking an email link from a company (or one that looks like it's from a company)"] },
+        { id: "info", type: "area", label: "Pick two of these activities. What personal information might you be giving up with each one? (e.g. name, phone number, contact list, location)", minWords: 15 },
+        { id: "avoid", type: "area", label: "Which ones should you avoid in the future? Why?", minWords: 12 }
+      ] }
+  ]
+},
+{
+  id: "L3", num: 3, title: "Social Media and Digital Footprints", color: "#e0791a", icon: "👣",
+  question: "How does using social media affect our digital footprint?",
+  objectives: [
+    "Identify reasons for using social media and the challenges that often come along with it.",
+    "Reflect on what responsibilities you have related to digital footprints — both your own and others' — when using social media.",
+    "Identify ways to make the most of social media while still caring for the digital footprints of yourself and others."
+  ],
+  vocab: [
+    ["Oversharing", "When people share something they later regret."],
+    ["Digital footprint", "All the information online about a person, either posted by that person or others, intentionally or unintentionally."]
+  ],
+  sections: [
+    { h: "The Rings of Responsibility", p: "When you use social media you have responsibilities to yourself (your own digital footprint, your reputation and well-being), to the people around you (friends, family, classmates — their footprints too), and to your wider community." },
+    { h: "Discuss", list: ["What viewpoint about social media do you agree with, and why?", "What are some drawbacks of social media use that teens bring up?"] }
+  ],
+  files: { slides: "L3-slides.pdf", homework: "L3-homework.pdf" },
+  tasks: [
+    { id: "L3-WS", kind: "Handout", title: "Rings of Responsibility", intro: "Answer the warm-up, reflection and exit-ticket questions from the lesson.",
+      fields: [
+        { id: "warmup", type: "area", label: "Warm up: How would you describe your experiences with social media, either for yourself or for people you know? Good, bad, or in the middle? Why?", minWords: 15 },
+        { id: "self", type: "area", label: "What responsibilities do you have to yourself when you use social media? How can you be responsible for your own digital footprint?", minWords: 15 },
+        { id: "others", type: "area", label: "What responsibilities do you have to others when using social media? How can you be responsible for others' digital footprints?", minWords: 15 },
+        { id: "exit", type: "area", label: "Exit ticket: Write down one example you would like to use in your own life around being responsible for your own digital footprint … or the footprints of others.", minWords: 10 }
+      ] },
+    { id: "L3-HW", kind: "Homework", title: "Digital Footprint & Identity (family activity)", intro: "With a family member, answer these questions as honestly as possible. Then talk about the impression you make online.",
+      fields: [
+        { id: "family", type: "text", label: "Who did you do this activity with?" },
+        { id: "q", type: "scale", label: "How often do I…", options: ["Often", "Sometimes", "Never"], rows: [
+          "Share pictures of other people without permission?",
+          "Make jokes in texts, posts or comments that are often misunderstood?",
+          "Make negative comments about people anywhere online?",
+          "Post to try to create a perfect appearance?",
+          "Post anonymously or use anonymous apps to talk about others?",
+          "Post pictures of parties or events that I know some of my friends weren't invited to?",
+          "Post or text something that I wouldn't say to someone's face?"] },
+        { id: "impression", type: "area", label: "What impression do you think you make online?", minWords: 12 },
+        { id: "different", type: "area", label: "Is there anything you want to do differently in the future?", minWords: 10 }
+      ] }
+  ]
+},
+{
+  id: "L4", num: 4, title: "Sexting and Relationships", color: "#c2417a", icon: "💬",
+  question: "What are the risks and potential consequences of sexting?",
+  objectives: [
+    "Compare the risks and benefits of self-disclosure in relationships.",
+    "Identify the risks and potential consequences of sexting.",
+    "Use the Feelings & Options thinking routine to consider how to respond in situations where sexting could occur."
+  ],
+  vocab: [
+    ["Self-disclosure", "Sharing private or personal thoughts and feelings with someone."],
+    ["Sexting", "Digital sharing of intimate images or videos with another person."],
+    ["Red flag feeling", "When something happens on digital media that makes you feel uncomfortable, worried, sad or anxious."]
+  ],
+  sections: [
+    { h: "Respectful discussion norms", list: ["Speak your truth.", "Respect others' viewpoints.", "Don't interrupt.", "Disagree respectfully."] },
+    { h: "Feelings & Options", list: ["Identify — Who is involved? What dilemma or challenge are they facing?", "Feel — What is each person feeling? Why might it be hard for them?", "Imagine — Come up with as many options as possible, then choose the one with the most positive outcome.", "Say — What could the people involved say?"] },
+    { h: "It is NEVER OK to…", list: ["Pressure someone into doing something they're not comfortable with, like sexting.", "Feel pressured to sext by being harassed or even blackmailed — block the contact, tell a trusted adult, and contact local law enforcement or a crisis line.", "Share or forward a sext that someone has sent to you. Your actions could embarrass, humiliate and devastate someone."] }
+  ],
+  files: { slides: "L4-slides.pdf", worksheet: "L4-worksheet.pdf", homework: "L4-homework.pdf" },
+  tasks: [
+    { id: "L4-WS", kind: "Worksheet", title: "Late-Night Texting", intro: "Read the scenario, then use the Feelings & Options steps from Alyssa's point of view.",
+      fields: [
+        { type: "info", title: "Late-Night Texting", text: "Sixteen-year-old Alyssa and her boyfriend, Tyler, have been boyfriend and girlfriend for two months. They both really like each other, and they text each other a lot. They feel like they can share their feelings with each other. They're up late texting one night, and Tyler starts flirting. Alyssa feels flattered since she likes Tyler, too. Tyler heard from his older brother that to take it to the next level, he could ask Alyssa for something personal. But he wasn't sure about doing this." },
+        { id: "identify", type: "area", label: "Identify: Imagine you are in Alyssa's position. What dilemma or challenge is she facing?", minWords: 12 },
+        { id: "feel", type: "area", label: "Feel: What do you think Alyssa is feeling? Why might the situation be hard or challenging for her?", minWords: 12 },
+        { id: "imagine", type: "area", label: "Imagine: List as many ways as you can that Alyssa could handle the situation (one per line).", minWords: 12 },
+        { id: "best", type: "text", label: "Which option might lead to the most positive outcome?" },
+        { id: "say_what", type: "area", label: "Say — First: What could Alyssa say or do?", minWords: 8 },
+        { id: "say_how", type: "radio", label: "Say — Second: How would Alyssa say it?", options: ["In person", "Call or FaceTime", "Text", "Direct/private message", "Email", "Other"] },
+        { id: "conversation", type: "area", label: "Say — Third: What would Alyssa say? Write out the conversation.", minWords: 20 },
+        { id: "tyler1", type: "area", label: "Optional — Tyler's perspective: How might his older brother's advice have influenced Tyler?", optional: true },
+        { id: "tyler2", type: "area", label: "Optional: What could Tyler have done differently to avoid giving Alyssa a red flag feeling? What could he say if he realises she is uncomfortable?", optional: true }
+      ] },
+    { id: "L4-HW", kind: "Homework", title: "Relationships & Communication (family activity)", intro: "With a family member, pick one item from each list to complete the sentence, then discuss what might happen. Example: If I share an embarrassing picture of my friend on a group snap, someone might feel embarrassed and angry.",
+      fields: [
+        { id: "family", type: "text", label: "Who did you do this activity with?" },
+        { id: "share1", type: "select", label: "Round 1 — If I share…", options: ["A sexy picture of myself", "A fake news story", "A cool video or piece of art I made", "A negative comment about how someone looks"], half: true },
+        { id: "on1", type: "select", label: "…on/in…", options: ["A text to my significant other", "In-game chat", "TikTok", "An email to older family members"], half: true },
+        { id: "might1", type: "area", label: "…someone might… (discuss the possible consequences)", minWords: 12 },
+        { id: "share2", type: "select", label: "Round 2 — If I share…", options: ["A sexy picture of myself", "A fake news story", "A cool video or piece of art I made", "A negative comment about how someone looks"], half: true },
+        { id: "on2", type: "select", label: "…on/in…", options: ["A text to my significant other", "In-game chat", "TikTok", "An email to older family members"], half: true },
+        { id: "might2", type: "area", label: "…someone might…", minWords: 12 },
+        { id: "reflect", type: "area", label: "How can actions online affect others, both positively and negatively? What will you do to think things through before posting?", minWords: 15 }
+      ] }
+  ]
+},
+{
+  id: "L5", num: 5, title: "Responding to Online Hate Speech", color: "#6b4fd8", icon: "🛡️",
+  question: "How should you respond to online hate speech?",
+  objectives: [
+    "Examine and respond to a piece of artwork about the power of technology.",
+    "Analyse an online hate speech dilemma using the Feelings & Options steps.",
+    "Identify specific actions to positively affect a situation involving hate speech."
+  ],
+  vocab: [
+    ["Hate speech", "An attack using any form of communication targeting a person or people because of a group they belong to — race, gender, religion, ability, sexual orientation, etc."],
+    ["Anonymous", "Without a name or other information that identifies a person."],
+    ["Cyberbullying", "Using digital devices, sites and apps to intimidate, harm and upset someone."]
+  ],
+  sections: [
+    { h: "Reflect on the artwork \"Internetic\" by James Joyce", list: ["What do you see?", "What do you think about what you see?", "What does the artwork make you wonder?", "Now imagine it is titled \"Online Hate Speech\". What do you see now?"] },
+    { h: "Ways to be an upstander to hate speech", list: ["Confront the perpetrator: say something.", "Reach out to the person being targeted to support them.", "Tell a trusted adult about the situation.", "Report or flag the post to the website or app.", "Raise awareness about hate speech at school or in your community."] }
+  ],
+  files: { slides: "L5-slides.pdf", worksheet: "L5-worksheet-1.pdf", worksheet2: "L5-worksheet-2.pdf", homework: "L5-homework.pdf" },
+  tasks: [
+    { id: "L5-WS1", kind: "Worksheet", title: "Hurtful Meme Dilemma", intro: "Read the dilemma, find the hate speech, then use the Feelings & Options steps.",
+      fields: [
+        { type: "info", title: "Hurtful Meme", text: "Maya saw that one of her friends, Luke, had \"liked\" a meme. The meme showed a picture of diamonds next to a picture of immigration officials. It said, \"Mexicans are worried about the wrong ICE right now.\" As soon as she saw the meme, Maya felt uneasy. There were tons of Mexican students at her school, including Maya herself. Many of them were U.S. citizens, but some were not. The meme hit close to home. Plus, everyone could see that Luke had liked it. Luke was their class president, and the students had elected him to represent them. Maya also considered him one of her close friends." },
+        { id: "hate", type: "area", label: "Copy the part(s) of the dilemma that are examples of online hate speech, and explain why.", minWords: 8 },
+        { id: "identify", type: "area", label: "Identify: Who are the different people involved? What dilemma or challenge are they facing?", minWords: 12 },
+        { id: "feel", type: "area", label: "Feel: What is each person feeling? Why might the situation be hard for each of them?", minWords: 12 },
+        { id: "imagine", type: "area", label: "Imagine: List options for how the situation could be handled (one per line). Then mark the best one with a ★.", minWords: 12 },
+        { id: "say_how", type: "radio", label: "Say — First: How would they say it?", options: ["In person", "Call or FaceTime", "Text", "Direct/private message", "Email", "Other"] },
+        { id: "conversation", type: "area", label: "Say — Second: What would they say? Write out the conversation.", minWords: 20 },
+        { id: "complicate", type: "area", label: "Optional — Complicate: What if Luke had re-shared the meme, or was actually its creator? Would your response change?", optional: true }
+      ] },
+    { id: "L5-WS2", kind: "Worksheet", title: "Fake Account Dilemma", intro: "Read the dilemma, find the hate speech, then use the Feelings & Options steps.",
+      fields: [
+        { type: "info", title: "Fake Account", text: "John and Cat had been close friends since elementary school. One day, Cat discovered a private Instagram account with John's picture on the profile. Cat already followed John on Instagram and, although a bunch of other kids from their school were listed as followers, she immediately suspected that this wasn't one of his actual accounts. Cat requested to follow the account. Once she was approved, she saw what had been posted: a series of memes that showed pictures of John with anti-gay captions and comments on each post. Several of their classmates had even joined in and were also posting hurtful comments about John." },
+        { id: "hate", type: "area", label: "Which parts of the dilemma are examples of online hate speech? Explain why.", minWords: 8 },
+        { id: "identify", type: "area", label: "Identify: Who are the different people involved? What dilemma or challenge are they facing?", minWords: 12 },
+        { id: "feel", type: "area", label: "Feel: What is each person feeling? Why might the situation be hard for each of them?", minWords: 12 },
+        { id: "imagine", type: "area", label: "Imagine: List options for how the situation could be handled (one per line). Then mark the best one with a ★.", minWords: 12 },
+        { id: "say_how", type: "radio", label: "Say — First: How would they say it?", options: ["In person", "Call or FaceTime", "Text", "Direct/private message", "Email", "Other"] },
+        { id: "conversation", type: "area", label: "Say — Second: What would they say? Write out the conversation.", minWords: 20 },
+        { id: "complicate", type: "area", label: "Optional — Complicate: What if Cat unfollowed and pretended she never saw it? What if she reported it and it wasn't removed?", optional: true }
+      ] },
+    { id: "L5-HW", kind: "Homework", title: "Upstander Plan (family activity)", intro: "With a family member, talk through each situation. Example: You often see mean comments from the same person on your friend's posts. Upstander: post a comment telling them to stop. Hesitation: they might start being mean to me too. Solution: post something nice about my friend and block that person.",
+      fields: [
+        { id: "family", type: "text", label: "Who did you do this activity with?" },
+        { type: "info", title: "Situation 1", text: "A friend sends an embarrassing picture of another friend around over text." },
+        { id: "s1_up", type: "area", label: "How can you be an upstander?", minWords: 8 },
+        { id: "s1_hes", type: "area", label: "What might make you hesitate?", minWords: 6 },
+        { id: "s1_sol", type: "area", label: "What's a possible solution?", minWords: 8 },
+        { type: "info", title: "Situation 2", text: "A kid in your class is bullied in person at school, and people make fun of her online, too." },
+        { id: "s2_up", type: "area", label: "How can you be an upstander?", minWords: 8 },
+        { id: "s2_hes", type: "area", label: "What might make you hesitate?", minWords: 6 },
+        { id: "s2_sol", type: "area", label: "What's a possible solution?", minWords: 8 }
+      ] }
+  ]
+}
+];
+
+</script>
+  <script>/* app.js */
+/* Digital Citizenship · Grade 8 — website logic */
+(function () {
+  "use strict";
+  if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.body.innerHTML = ""; } return; }
+  const C = window.CONFIG, LS = window.LESSONS, T = C.TEACHER || "Mr. Gilbert";
+  const $ = s => document.querySelector(s), view = $("#view");
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } },
+    del: k => { try { localStorage.removeItem(k); } catch (e) { } }
+  };
+  const TASKS = {}; LS.forEach(l => l.tasks.forEach(t => { TASKS[t.id] = Object.assign({ lesson: l }, t); }));
+  const S = { token: store.get("dc8_token"), state: null, admin: store.get("dc8_admin"), A: null };
+  let pollId = null;
+
+  /* ---------------- helpers ---------------- */
+  function toast(msg, ms) { document.querySelectorAll(".toast").forEach(t => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3200); }
+  function modal(html, cls) {
+    const o = document.createElement("div"); o.className = "overlay"; o.innerHTML = `<div class="modal ${cls || ""}" role="dialog" aria-modal="true">${html}</div>`;
+    document.body.appendChild(o); const close = () => o.remove(); o.addEventListener("click", e => { if (e.target === o) close(); }); return { el: o, close };
+  }
+  function confirmBox(title, text, okLabel, danger) {
+    return new Promise(res => {
+      const m = modal(`<h2>${esc(title)}</h2><p class="mt-s" style="color:var(--ink-2)">${text}</p><div class="row right mt"><button class="btn line" data-x>Cancel</button><button class="btn ${danger ? "red" : ""}" data-ok>${esc(okLabel || "OK")}</button></div>`);
+      m.el.querySelector("[data-x]").onclick = () => { m.close(); res(false); };
+      m.el.querySelector("[data-ok]").onclick = () => { m.close(); res(true); };
+    });
+  }
+  const fmt = iso => iso ? new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+  const ago = iso => { if (!iso) return "never"; const s = (Date.now() - new Date(iso)) / 1000; return s < 60 ? "just now" : s < 3600 ? Math.floor(s / 60) + " min ago" : s < 86400 ? Math.floor(s / 3600) + " h ago" : Math.floor(s / 86400) + " d ago"; };
+  const words = s => (String(s || "").trim().match(/\S+/g) || []).length;
+  const busy = (btn, on, label) => { if (!btn) return; if (on) { btn.dataset.l = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spinner" style="border-top-color:#fff"></span> ${label || "Please wait…"}`; } else { btn.disabled = false; if (btn.dataset.l) btn.innerHTML = btn.dataset.l; } };
+  const lastName = n => { const p = String(n).trim().split(/\s+/); return p[p.length - 1]; };
+
+  async function api(action, data) {
+    if (!C.API_URL || /PASTE/.test(C.API_URL)) throw new Error(`This website isn't connected to its database yet. ${T} needs to add the Web App URL in the settings.`);
+    let res;
+    try { res = await fetch(C.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action }, data || {})), credentials: "omit", referrerPolicy: "no-referrer" }); }
+    catch (e) { throw new Error("Can't reach the server. Check your internet connection and try again."); }
+    let j; try { j = await res.json(); } catch (e) { throw new Error("The server sent an unexpected reply. Please try again."); }
+    if (!j.ok) { const e = new Error(j.error || "Something went wrong."); e.auth = /log in again/i.test(j.error || ""); throw e; }
+    return j;
+  }
+
+  /* ================= FOCUS MODE (lesson, task and final pages) ================= */
+  const FM = { on: false, pause: 0, last: 0, page: "" };
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const fsOK = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  function reqFS() { const d = document.documentElement; const p = d.requestFullscreen ? d.requestFullscreen() : d.webkitRequestFullscreen ? d.webkitRequestFullscreen() : null; return p && p.catch ? p.catch(() => { }) : Promise.resolve(); }
+  function pauseFocus(ms) { FM.pause = Date.now() + (ms || 4000); }
+  function enterFocus(page) {
+    FM.page = page;
+    if (!FM.on) { FM.on = true; FM.last = Date.now(); document.body.classList.add("focus"); }
+    $("#focusBar").hidden = false; focusCount();
+    if (fsOK() && !fsEl()) { reqFS().then(() => { if (FM.on && !fsEl()) showGate(); }); setTimeout(() => { if (FM.on && fsOK() && !fsEl()) showGate(); }, 600); }
+  }
+  function exitFocus() {
+    if (!FM.on) return; FM.on = false; document.body.classList.remove("focus"); $("#focusBar").hidden = true; $("#gate").hidden = true;
+    if (fsEl()) { const p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen ? document.webkitExitFullscreen() : null; if (p && p.catch) p.catch(() => { }); }
+  }
+  function focusCount() {
+    const u = S.state && S.state.user; if (!u) return;
+    const n = u.strikes || 0, max = u.maxWarnings || 3;
+    $("#focusCount").innerHTML = n ? `<span class="warn">Warnings: ${n} of ${max}. At ${max} your screen locks.</span>` : `Warnings: 0 of ${max}`;
+  }
+  function showGate(title, text) {
+    $("#gateTitle").textContent = title || "Full screen is required";
+    $("#gateText").textContent = text || "Lessons and tasks open in full screen. Press the button to continue.";
+    $("#gate").hidden = false;
+  }
+  $("#gateBtn").onclick = () => { FM.last = Date.now(); reqFS().then(() => { if (fsEl() || !fsOK()) $("#gate").hidden = true; }); if (!fsOK()) $("#gate").hidden = true; };
+  async function strike(reason) {
+    if (!FM.on || !S.token || !S.state || S.state.user.status === "locked") return;
+    const now = Date.now(); if (now < FM.pause || now - FM.last < 2000) return; FM.last = now;
+    stopRecordingIfAny();
+    try {
+      const r = await api("violation", { token: S.token, reason, page: FM.page });
+      Object.assign(S.state.user, { strikes: r.strikes, status: r.status, lockReason: r.lockReason, maxWarnings: r.maxWarnings });
+      focusCount(); applyLock(r.status, r.lockReason);
+      if (r.status !== "locked") showGate(`Warning ${r.strikes} of ${r.maxWarnings}`, `${reason}. Stay on this page until you finish. ${T} can see every warning, and at ${r.maxWarnings} your screen locks.`);
+    } catch (e) { showGate("Stay on this page", `${reason}. This has been noted.`); }
+  }
+  const inField = e => e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  document.addEventListener("contextmenu", e => { if (FM.on) { e.preventDefault(); toast("Right-click is turned off on this page."); } });
+  ["copy", "cut", "paste", "drop", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (FM.on) { e.preventDefault(); toast("Copy and paste are turned off. Type your own answers."); } }));
+  document.addEventListener("selectstart", e => { if (FM.on && !inField(e)) e.preventDefault(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { const o = [...document.querySelectorAll(".overlay")].pop(); if (o) o.remove(); }
+    if (!FM.on) return;
+    const k = (e.key || "").toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    const dev = e.key === "F12" || (mod && e.shiftKey && ["i", "j", "c", "k"].includes(k)) || (e.metaKey && e.altKey && ["i", "j", "c", "u"].includes(k)) || (mod && k === "u");
+    const other = (mod && ["c", "v", "x", "a", "s", "p", "f", "g", "o"].includes(k)) || e.key === "PrintScreen" || e.key === "F5" || (mod && k === "r") || (e.altKey && (k === "arrowleft" || k === "arrowright"));
+    if (dev || other) { e.preventDefault(); e.stopPropagation(); if (dev) strike("Tried to open developer tools"); else toast("That shortcut is turned off on this page."); }
+  }, true);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") strike("Left the page or switched tabs"); });
+  window.addEventListener("blur", () => setTimeout(() => { if (FM.on && !document.hasFocus() && document.visibilityState === "visible") strike("Clicked outside the page"); }, 400));
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => { if (FM.on && !fsEl()) { if (Date.now() >= FM.pause) strike("Exited full screen"); showGate(); } }));
+  window.addEventListener("beforeprint", () => strike("Tried to print the page"));
+  window.addEventListener("beforeunload", e => { if (FM.on || (F.rec && F.rec.state === "recording")) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------------- router ---------------- */
+  window.addEventListener("hashchange", route);
+  function go(h) { if (location.hash === h) route(); else location.hash = h; }
+  function route() {
+    window.scrollTo(0, 0); stopCamera(); document.querySelectorAll(".overlay,.menu").forEach(o => o.remove());
+    const [r, a] = location.hash.slice(1).split("/");
+    if (r === "admin") { exitFocus(); return S.admin ? vAdmin() : go("#login/teacher"); }
+    if (!S.token) { exitFocus(); header(); return vLogin(r === "login" ? a : null); }
+    if (!S.state) return boot();
+    header();
+    if (S.state.user.mustChange && r !== "password") return go("#password");
+    switch (r) {
+      case "lesson": return vLesson(a);
+      case "task": return vTask(a);
+      case "final": return vFinal();
+      case "password": exitFocus(); return vPassword();
+      default: exitFocus(); return vHome();
+    }
+  }
+  function header() {
+    const tr = $("#topRight");
+    if (S.state && S.token) tr.innerHTML = `<div class="who"><b>${esc(S.state.user.name)}</b><br>${esc(S.state.user.cls)}</div><button class="btn line sm" id="pwBtn">Password</button><button class="btn line sm" id="outBtn">Log out</button>`;
+    else if (S.admin && location.hash.startsWith("#admin")) tr.innerHTML = `<div class="who"><b>Administrator</b><br>${esc(T)}</div><button class="btn line sm" id="outBtn">Log out</button>`;
+    else tr.innerHTML = "";
+    const o = $("#outBtn"); if (o) o.onclick = async () => { if (FM.on && !(await confirmBox("Log out?", "You are in the middle of a lesson or task.", "Log out"))) return; logout(); };
+    const p = $("#pwBtn"); if (p) p.onclick = () => go("#password");
+  }
+  function logout() {
+    exitFocus();
+    if (location.hash.startsWith("#admin")) { S.admin = null; store.del("dc8_admin"); }
+    else { S.token = null; S.state = null; store.del("dc8_token"); stopPoll(); $("#lockScreen").hidden = true; }
+    go("#login");
+  }
+  async function boot() {
+    view.innerHTML = `<p class="muted"><span class="spinner"></span> Loading your work…</p>`;
+    try { const r = await api("me", { token: S.token }); S.state = r.state; startPoll(); applyLock(S.state.user.status, S.state.user.lockReason); route(); }
+    catch (e) { if (e.auth) { S.token = null; store.del("dc8_token"); toast("Please log in again."); go("#login"); } else view.innerHTML = `<h2>Couldn't load your work</h2><p class="mt-s muted">${esc(e.message)}</p><button class="btn mt" id="rl">Try again</button>`; const rl = $("#rl"); if (rl) rl.onclick = () => location.reload(); }
+  }
+
+  /* ---------------- lock screen + polling ---------------- */
+  function applyLock(status, reason) {
+    const locked = status === "locked"; $("#lockScreen").hidden = !locked;
+    if (locked) {
+      stopRecordingIfAny(); $("#gate").hidden = true;
+      $("#lockText").textContent = reason === "auto" ? `You left the lesson page ${(S.state && S.state.user.maxWarnings) || 3} times, so your screen was locked. ${T} has been told and can unlock it.` : `${T} has paused your screen. Please look up and listen.`;
+    }
+  }
+  function startPoll() {
+    stopPoll();
+    pollId = setInterval(async () => {
+      if (!S.token) return;
+      try {
+        const r = await api("ping", { token: S.token });
+        if (S.state) Object.assign(S.state.user, { status: r.status, strikes: r.strikes, lockReason: r.lockReason, maxWarnings: r.maxWarnings });
+        applyLock(r.status, r.lockReason); if (FM.on) focusCount();
+        if (r.mustChange && S.state && !S.state.user.mustChange) { S.state.user.mustChange = true; go("#password"); }
+      } catch (e) { if (e.auth) { stopPoll(); exitFocus(); S.token = null; S.state = null; store.del("dc8_token"); $("#lockScreen").hidden = true; toast("You were logged out. Please log in again."); go("#login"); } }
+    }, Math.max(5, C.POLL_SECONDS || 15) * 1000);
+  }
+  function stopPoll() { if (pollId) clearInterval(pollId); pollId = null; }
+
+  /* ---------------- login / register ---------------- */
+  function vLogin(tab) {
+    tab = tab || "login";
+    view.innerHTML = `<div class="auth">
+      <div class="auth-intro"><div class="kicker">Grade 8 · ${esc(T)}</div><h1>Digital Citizenship</h1>
+        <p class="lede">Five lessons on living well with technology — your attention, your privacy, your digital footprint, your relationships, and standing up to hate online.</p>
+        <ol><li>Sign in with your school account.</li><li>Read each lesson and complete its worksheet and homework.</li><li>Each lesson opens once the one before it is finished.</li><li>Finish with a short recorded explanation.</li></ol></div>
+      <div class="panel"><div class="seg"><button data-t="login" class="${tab === "login" ? "on" : ""}">Sign in</button><button data-t="register" class="${tab === "register" ? "on" : ""}">New account</button><button data-t="teacher" class="${tab === "teacher" ? "on" : ""}">Teacher</button></div><div id="authBody"></div></div></div>`;
+    view.querySelectorAll(".seg button").forEach(b => b.onclick = () => go("#login/" + b.dataset.t));
+    const body = $("#authBody");
+    if (tab === "register") {
+      body.innerHTML = `<form id="f" autocomplete="on" novalidate>
+        <div class="field"><label for="em">School email</label><input class="input" id="em" type="email" autocomplete="username" placeholder="name@${esc(C.STUDENT_DOMAIN)}"></div>
+        <div class="field"><label for="nm">Full name</label><input class="input" id="nm" autocomplete="name" maxlength="60"></div>
+        <div class="field"><label for="cl">Class</label><select class="input" id="cl"><option value="">Select…</option>${C.CLASSES.map(c => `<option>${esc(c)}</option>`).join("")}</select></div>
+        <div class="field"><label for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="new-password"><span class="hint">At least 6 characters. Make a new one — don't reuse your Vinschool password.</span></div>
+        <div class="field"><label for="pw2">Confirm password</label><input class="input" id="pw2" type="password" autocomplete="new-password"></div>
+        <div id="msg"></div><button class="btn mt" style="width:100%" id="go">Create account</button></form>`;
+      $("#f").onsubmit = async e => {
+        e.preventDefault(); const em = $("#em").value.trim().toLowerCase(), msg = $("#msg");
+        const bad = t => msg.innerHTML = `<div class="msg bad">${t}</div>`;
+        if (!em.endsWith("@" + C.STUDENT_DOMAIN)) return bad(`Use your school email ending in @${esc(C.STUDENT_DOMAIN)}.`);
+        if ($("#nm").value.trim().length < 3) return bad("Enter your full name.");
+        if (!$("#cl").value) return bad("Select your class.");
+        if ($("#pw").value.length < 6) return bad("Your password needs at least 6 characters.");
+        if ($("#pw").value !== $("#pw2").value) return bad("The passwords don't match.");
+        const b = $("#go"); busy(b, true, "Creating account…");
+        try { const r = await api("register", { email: em, name: $("#nm").value, cls: $("#cl").value, password: $("#pw").value }); signedIn(r); }
+        catch (er) { busy(b, false); bad(esc(er.message)); }
+      };
+    } else if (tab === "teacher") {
+      body.innerHTML = `<form id="f" novalidate><p class="small muted mt">Administrator access for ${esc(T)} only.</p>
+        <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" autocomplete="username"></div>
+        <div class="field"><label for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="current-password"></div>
+        <div id="msg"></div><button class="btn mt" style="width:100%" id="go">Sign in</button></form>`;
+      $("#f").onsubmit = async e => {
+        e.preventDefault(); const b = $("#go"); busy(b, true, "Checking…");
+        try { const r = await api("adminLogin", { email: $("#em").value, password: $("#pw").value }); S.admin = r.token; store.set("dc8_admin", r.token); S.adminMust = r.mustChange; go("#admin"); }
+        catch (er) { busy(b, false); $("#msg").innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+      };
+    } else {
+      body.innerHTML = `<form id="f" autocomplete="on" novalidate>
+        <div class="field"><label for="em">School email</label><input class="input" id="em" type="email" autocomplete="username" placeholder="name@${esc(C.STUDENT_DOMAIN)}"></div>
+        <div class="field"><label for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="current-password"></div>
+        <div id="msg"></div><button class="btn mt" style="width:100%" id="go">Sign in</button>
+        <p class="small muted mt">Forgotten your password? Ask ${esc(T)} to reset it.</p></form>`;
+      $("#f").onsubmit = async e => {
+        e.preventDefault(); const b = $("#go"); busy(b, true, "Signing in…");
+        try { const r = await api("login", { email: $("#em").value, password: $("#pw").value }); signedIn(r); }
+        catch (er) { busy(b, false); $("#msg").innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+      };
+    }
+  }
+  function signedIn(r) { S.token = r.token; store.set("dc8_token", r.token); S.state = r.state; startPoll(); applyLock(S.state.user.status, S.state.user.lockReason); go(S.state.user.mustChange ? "#password" : "#home"); }
+
+  function vPassword() {
+    const must = S.state.user.mustChange;
+    view.innerHTML = `<div style="max-width:460px"><div class="kicker">Account</div><h1>${must ? "Choose a new password" : "Change your password"}</h1>
+      <p class="lede" style="font-size:16px">${must ? `${esc(T)} reset your password. Choose a new one to continue.` : "Choose a new password for this website."}</p>
+      <form id="f" class="panel mt" novalidate>${must ? "" : `<div class="field" style="margin-top:0"><label for="op">Current password</label><input class="input" id="op" type="password" autocomplete="current-password"></div>`}
+      <div class="field" ${must ? 'style="margin-top:0"' : ""}><label for="np">New password</label><input class="input" id="np" type="password" autocomplete="new-password"><span class="hint">At least 6 characters.</span></div>
+      <div class="field"><label for="np2">Confirm new password</label><input class="input" id="np2" type="password" autocomplete="new-password"></div>
+      <div id="msg"></div><div class="row mt">${must ? "" : `<a class="btn line" href="#home">Cancel</a>`}<button class="btn" id="go">Save password</button></div></form></div>`;
+    $("#f").onsubmit = async e => {
+      e.preventDefault(); const msg = $("#msg");
+      if ($("#np").value.length < 6) return msg.innerHTML = `<div class="msg bad">Use at least 6 characters.</div>`;
+      if ($("#np").value !== $("#np2").value) return msg.innerHTML = `<div class="msg bad">The passwords don't match.</div>`;
+      const b = $("#go"); busy(b, true);
+      try { const r = await api("changePassword", { token: S.token, oldPassword: $("#op") ? $("#op").value : "", newPassword: $("#np").value }); S.state = r.state; toast("Password saved."); go("#home"); }
+      catch (er) { busy(b, false); msg.innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+    };
+  }
+
+  /* ---------------- progress helpers ---------------- */
+  const tState = id => (S.state.tasks[id] || null);
+  const tDone = id => { const t = tState(id); return !!t && t.status === "submitted"; };
+  const lInfo = id => S.state.lessons.find(l => l.id === id) || { open: false, done: false };
+  function taskStatus(id) {
+    const t = tState(id);
+    if (!t) return `<span class="status open">Not submitted</span>`;
+    if (t.status === "returned") return `<span class="status ret">Returned — redo</span>`;
+    return `<span class="status done">Submitted ${esc(fmt(t.at))}</span>`;
+  }
+
+  /* ---------------- home ---------------- */
+  function vHome() {
+    const st = S.state, ids = Object.keys(TASKS), done = ids.filter(tDone).length;
+    const returned = ids.filter(id => tState(id) && tState(id).status === "returned");
+    const nextL = LS.find(l => lInfo(l.id).open && !lInfo(l.id).done);
+    view.innerHTML = `<div class="home"><div>
+        <div class="kicker">${esc(st.user.cls)}</div><h1>Good to see you, ${esc(lastName(st.user.name))}.</h1>
+        <p class="lede">${nextL ? `Pick up where you left off: <a href="#lesson/${nextL.id}">Lesson ${nextL.num}, ${esc(nextL.title)}</a>.` : st.final.submitted ? "You've finished the unit. Well done." : "All five lessons are done. The final task is open."}</p>
+        ${returned.length ? `<div class="msg bad">${esc(T)} returned ${returned.length === 1 ? "a task" : returned.length + " tasks"} for you to redo: ${returned.map(id => `<a href="#task/${id}">${esc(TASKS[id].title)}</a>`).join(", ")}.</div>` : ""}
+        <div class="toc">${LS.map((l, i) => {
+          const inf = lInfo(l.id), n = l.tasks.length, d = l.tasks.filter(t => tDone(t.id)).length;
+          const status = !inf.open ? `<span class="status lock">Locked</span>` : inf.done ? `<span class="status done">Complete</span>` : `<span class="status open">${d} of ${n} submitted</span>`;
+          const tag = inf.open ? "a" : "div";
+          return `<${tag} class="toc-row ${inf.open ? "" : "locked"}" ${inf.open ? `href="#lesson/${l.id}"` : ""}><div class="n">${l.num}</div><div><h3>${esc(l.title)}</h3><p>${inf.open ? esc(l.question) : `Opens when Lesson ${i} is complete.`}</p></div>${status}</${tag}>`;
+        }).join("")}
+          <${st.final.open ? "a" : "div"} class="toc-row ${st.final.open ? "" : "locked"}" ${st.final.open ? 'href="#final"' : ""}><div class="n">★</div><div><h3>Final task: explain a topic on camera</h3><p>${st.final.open ? "One random topic, up to 1 minute 30 seconds, reviewed before you submit." : "Opens when all five lessons are complete."}</p></div>${st.final.submitted && st.final.open ? `<span class="status done">Submitted</span>` : st.final.open ? `<span class="status open">Open</span>` : `<span class="status lock">Locked</span>`}</${st.final.open ? "a" : "div"}>
+        </div></div>
+      <aside class="side"><h3>Your progress</h3><div class="big">${done}<span class="muted" style="font-size:20px"> / ${ids.length}</span></div>tasks submitted<div class="meter"><i style="width:${done / ids.length * 100}%"></i></div>
+        <hr class="rule"><h3>How this works</h3><p class="mt-s">Lessons and tasks open in full screen. Stay on the page while you work — leaving it, switching tabs or exiting full screen counts as a warning. After ${st.user.maxWarnings || 3} warnings your screen locks until ${esc(T)} unlocks it.</p>
+        <p>Your answers are saved on this device as you type, so nothing is lost if you need to stop.</p></aside></div>`;
+  }
+
+  /* ---------------- lesson ---------------- */
+  function lockedMsg(text) { exitFocus(); view.innerHTML = `<a class="back" href="#home">← All lessons</a><h1>Not open yet</h1><p class="lede">${text}</p><a class="btn mt" href="#home">Back to lessons</a>`; }
+  function vLesson(id) {
+    const l = LS.find(x => x.id === id); if (!l) return go("#home");
+    const inf = lInfo(id), idx = LS.indexOf(l);
+    if (!inf.open) return lockedMsg(`Finish every task in Lesson ${idx} first. Lesson ${l.num} opens straight after.`);
+    enterFocus("Lesson " + l.num);
+    const fl = l.files || {}, fileA = (f, label) => f ? `<a href="${esc(C.MATERIALS + f)}" target="_blank" rel="noopener" data-ext>${label} (PDF)</a>` : "";
+    const next = LS[idx + 1];
+    view.innerHTML = `<a class="back" href="#home">← All lessons</a>
+      <div class="lesson"><article>
+        <div class="lesson-head"><div class="kicker">Lesson ${l.num}</div><h1>${esc(l.title)}</h1><div class="q">${esc(l.question)}</div></div>
+        <div class="prose">
+          <h2>What you'll learn</h2><ol>${l.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ol>
+          <h2>Key words</h2><dl class="vocab">${l.vocab.map(v => `<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>
+          ${l.sections.map(s => `<h2>${esc(s.h)}</h2>${s.p ? `<p>${esc(s.p)}</p>` : ""}${s.list ? `<ul>${s.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`).join("")}
+          ${inf.done ? `<hr class="rule"><p><b>Lesson complete.</b> ${next ? `<a href="#lesson/${next.id}">Continue to Lesson ${next.num}: ${esc(next.title)}</a>` : `<a href="#final">Go to the final task</a>`}</p>` : ""}
+        </div></article>
+      <aside class="rail">
+        <div class="rail-box"><h3>To complete</h3><ol class="req">${l.tasks.map(t => `<li><a href="#task/${t.id}">${esc(t.title)}</a><small>${esc(t.kind)}</small>${taskStatus(t.id)}</li>`).join("")}</ol>
+          <p class="small muted mt-s" style="margin:0">Submit all of these to open ${next ? `Lesson ${next.num}` : "the final task"}.</p></div>
+        <div class="rail-box files"><h3>Original materials</h3>${fileA(fl.slides, "Lesson slides")}${fileA(fl.worksheet, fl.worksheet2 ? "Worksheet 1" : "Worksheet")}${fileA(fl.worksheet2, "Worksheet 2")}${fileA(fl.homework, "Homework sheet")}<p class="small muted" style="margin:6px 0 0">Opens in a new tab — this counts as leaving the page.</p></div>
+      </aside></div>`;
+    view.querySelectorAll("[data-ext]").forEach(a => a.onclick = async e => { e.preventDefault(); if (await confirmBox("Open the PDF?", "It opens in a new tab, which is recorded as leaving the page. Only do this if your teacher has asked you to.", "Open PDF")) { strike("Opened a lesson PDF in a new tab"); setTimeout(() => window.open(a.href, "_blank", "noopener"), 50); } });
+  }
+
+  /* ---------------- task form ---------------- */
+  const draftKey = id => `dc8_draft_${S.state.user.email}_${id}`;
+  function fieldHTML(f, val, num) {
+    if (f.type === "info") return `<div class="sec"><h3>${esc(f.title || "")}</h3><div class="passage">${esc(f.text)}</div></div>`;
+    const opt = f.optional ? ` <span class="muted small">(optional)</span>` : "";
+    const lbl = `<span class="qnum">${num}.</span>${esc(f.label)}${opt}`;
+    let inner = "";
+    if (f.type === "text") inner = `<input class="input" name="${f.id}" value="${esc(val || "")}" maxlength="300" autocomplete="off">`;
+    if (f.type === "area") inner = `<textarea class="input" name="${f.id}" maxlength="4000" spellcheck="true">${esc(val || "")}</textarea>${f.minWords ? `<div class="wc" data-wc="${f.id}">${words(val)} words · at least ${f.minWords}</div>` : ""}`;
+    if (f.type === "select") inner = `<select class="input" name="${f.id}"><option value="">Select…</option>${f.options.map(o => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+    if (f.type === "radio") inner = `<div class="choices inline">${f.options.map(o => `<label><input type="radio" name="${f.id}" value="${esc(o)}" ${o === val ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>`;
+    if (f.type === "checks") inner = `<div class="choices">${f.options.map((o, i) => `<label><input type="checkbox" name="${f.id}" value="${i}" ${(val || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>`;
+    if (f.type === "scale") inner = `<div class="tbl-wrap"><table class="grid-q"><tr><th></th>${f.options.map(o => `<th>${esc(o)}</th>`).join("")}</tr>${f.rows.map((r, i) => `<tr><td>${esc(r)}</td>${f.options.map(o => `<td class="c"><input type="radio" name="${f.id}__${i}" value="${esc(o)}" ${val && val[r] === o ? "checked" : ""} aria-label="${esc(r + ": " + o)}"></td>`).join("")}</tr>`).join("")}</table></div>`;
+    return `<div class="field" data-f="${f.id}"><div class="lbl">${lbl}</div>${inner}<div class="err"></div></div>`;
+  }
+  function formHTML(t, vals) {
+    let out = "", n = 0, pair = [];
+    const flush = () => { if (pair.length === 2) out += `<div class="two">${pair.join("")}</div>`; else out += pair.join(""); pair = []; };
+    t.fields.forEach(f => {
+      if (f.type === "info") { flush(); out += fieldHTML(f); return; }
+      n++; const h = fieldHTML(f, vals[f.id], n);
+      if (f.half) { pair.push(h); if (pair.length === 2) flush(); } else { flush(); out += h; }
+    });
+    flush(); return out;
+  }
+  function collect(task, form) {
+    const a = {};
+    task.fields.forEach(f => {
+      if (f.type === "info") return;
+      if (f.type === "radio") { const c = form.querySelector(`input[name="${f.id}"]:checked`); a[f.id] = c ? c.value : ""; }
+      else if (f.type === "checks") a[f.id] = [...form.querySelectorAll(`input[name="${f.id}"]:checked`)].map(x => f.options[+x.value]);
+      else if (f.type === "scale") { a[f.id] = {}; f.rows.forEach((r, i) => { const c = form.querySelector(`input[name="${f.id}__${i}"]:checked`); if (c) a[f.id][r] = c.value; }); }
+      else { const el = form.querySelector(`[name="${f.id}"]`); a[f.id] = el ? el.value.trim() : ""; }
+    });
+    return a;
+  }
+  function validate(task, a, form) {
+    let first = null;
+    task.fields.forEach(f => {
+      if (f.type === "info" || f.optional) return;
+      let err = ""; const v = a[f.id];
+      if ((f.type === "text" || f.type === "select" || f.type === "radio") && !v) err = f.type === "text" ? "Answer this question." : "Choose one option.";
+      if (f.type === "area" && words(v) < (f.minWords || 1)) err = `Write at least ${f.minWords || 1} words.`;
+      if (f.type === "scale" && Object.keys(v || {}).length < f.rows.length) err = "Answer every row.";
+      const box = form.querySelector(`[data-f="${f.id}"]`); if (!box) return;
+      box.classList.toggle("bad", !!err); box.querySelector(".err").textContent = err;
+      if (err && !first) first = box;
+    });
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    return !first;
+  }
+  function renderAnswers(task, a) {
+    let n = 0;
+    return `<dl class="answers">${task.fields.map(f => {
+      if (f.type === "info") return `<div class="pas">${esc(f.title || "")}</div>`;
+      n++; let v = a ? a[f.id] : "";
+      if (Array.isArray(v)) v = v.length ? v.map(x => "– " + x).join("\n") : "(none ticked)";
+      else if (v && typeof v === "object") v = Object.keys(v).map(k => `${k}: ${v[k]}`).join("\n");
+      return `<dt>${n}. ${esc(f.label)}</dt><dd>${esc(v || "—")}</dd>`;
+    }).join("")}</dl>`;
+  }
+  function vTask(id, forceEdit) {
+    const t = TASKS[id]; if (!t) return go("#home");
+    const l = t.lesson, inf = lInfo(l.id);
+    if (!inf.open) return lockedMsg(`This task belongs to Lesson ${l.num}, which isn't open yet.`);
+    enterFocus(t.title);
+    const prev = tState(id), editing = forceEdit || !prev || prev.status === "returned";
+    let draft = null; try { draft = JSON.parse(store.get(draftKey(id)) || "null"); } catch (e) { }
+    const vals = draft || (prev && prev.answers) || {};
+    const head = `<a class="back" href="#lesson/${l.id}">← Lesson ${l.num}: ${esc(l.title)}</a><div class="kicker">Lesson ${l.num} · ${esc(t.kind)}</div><h1>${esc(t.title)}</h1><p class="lede">${esc(t.intro)}</p>`;
+    if (!editing) {
+      view.innerHTML = `${head}<div class="msg good">Submitted ${esc(fmt(prev.at))}. ${esc(T)} can see this.</div>
+        <div class="sheet">${renderAnswers(t, prev.answers)}${prev.files && prev.files.length ? `<p class="small mt">${prev.files.length} file(s) attached.</p>` : ""}
+        <div class="submitbar"><button class="btn line" id="edit">Edit and resubmit</button><a class="btn" href="#lesson/${l.id}">Back to the lesson</a></div></div>`;
+      $("#edit").onclick = () => vTask(id, true);
+      return;
+    }
+    view.innerHTML = `${head}
+      ${prev && prev.status === "returned" ? `<div class="msg bad"><b>Returned by ${esc(T)}.</b> ${prev.note ? esc(prev.note) : "Improve your answers and submit again."}</div>` : ""}
+      ${draft ? `<div class="msg">Your unsent answers from last time have been put back.</div>` : ""}
+      <form id="tf" class="sheet" novalidate>
+        <div class="sec">${formHTML(t, vals)}</div>
+        <div class="field"><div class="lbl">Attach your paper worksheet <span class="muted small">(optional)</span></div><input type="file" id="files" accept="image/*,application/pdf" multiple><span class="hint">Photos or a PDF — up to 3 files, 10 MB each.</span></div>
+        <div id="msg"></div>
+        <div class="submitbar"><span class="small muted">Saved on this device as you type.</span><button class="btn" id="sub" type="submit">Submit to ${esc(T)}</button></div>
+      </form>`;
+    const form = $("#tf"); let saveT = null;
+    $("#files").addEventListener("click", () => pauseFocus(60000));
+    $("#files").addEventListener("change", () => pauseFocus(1500));
+    form.addEventListener("input", e => {
+      const wc = e.target.name && form.querySelector(`[data-wc="${e.target.name}"]`);
+      if (wc) { const f = t.fields.find(x => x.id === e.target.name); wc.textContent = `${words(e.target.value)} words · at least ${f.minWords}`; }
+      clearTimeout(saveT); saveT = setTimeout(() => store.set(draftKey(id), JSON.stringify(collect(t, form))), 400);
+    });
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (S.state.user.status === "locked") return;
+      const a = collect(t, form); if (!validate(t, a, form)) return toast("Some answers still need work — see the red notes.");
+      const picked = [...$("#files").files].slice(0, 3);
+      for (const f of picked) if (f.size > 10 * 1024 * 1024) return toast(`"${f.name}" is larger than 10 MB.`);
+      if (!(await confirmBox("Submit this task?", `${esc(T)} will be able to read your answers. You can still edit and resubmit afterwards.`, "Submit"))) return;
+      const b = $("#sub"); busy(b, true, "Sending…");
+      try {
+        const files = await Promise.all(picked.map(readFile));
+        const r = await api("submitTask", { token: S.token, lesson: l.id, task: id, answers: a, files });
+        const wasOpen = S.state.lessons.map(x => x.open), finalWas = S.state.final.open;
+        S.state = r.state; store.del(draftKey(id));
+        const unlocked = S.state.lessons.findIndex((x, i) => x.open && !wasOpen[i]);
+        toast(unlocked >= 0 ? `Submitted. Lesson ${unlocked + 1} is now open.` : (!finalWas && S.state.final.open) ? "Submitted. The final task is now open." : "Submitted.", 4000);
+        go("#lesson/" + l.id);
+      } catch (er) { busy(b, false); if (er.auth) return logout(); $("#msg").innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; }
+    };
+  }
+  function readFile(file) {
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res({ name: file.name, mime: file.type || "application/octet-stream", data: String(r.result).split(",")[1] }); r.onerror = () => rej(new Error("Couldn't read " + file.name)); r.readAsDataURL(file); });
+  }
+
+  /* ---------------- final video task ---------------- */
+  const F = { stream: null, rec: null, chunks: [], blob: null, url: null, secs: 0, timer: null, topic: null, mime: "" };
+  function stopCamera() { if (F.timer) clearInterval(F.timer); F.timer = null; if (F.rec && F.rec.state !== "inactive") { try { F.rec.onstop = null; F.rec.stop(); } catch (e) { } } if (F.stream) { F.stream.getTracks().forEach(t => t.stop()); F.stream = null; } }
+  function stopRecordingIfAny() { if (F.rec && F.rec.state === "recording") F.rec.stop(); }
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  function vFinal() {
+    const fin = S.state.final;
+    if (!fin.open) return lockedMsg("Complete every task in all five lessons to open the final task.");
+    if (fin.submitted) {
+      exitFocus();
+      view.innerHTML = `<a class="back" href="#home">← All lessons</a><div class="kicker">Final task</div><h1>Submitted</h1><p class="lede">You submitted your video on ${esc(fmt(fin.submitted.at))}. Topic: <b>${esc(fin.submitted.topic)}</b> (${fin.submitted.secs} seconds).</p><p class="lede">${esc(T)} will watch it. That's the end of the Digital Citizenship unit — well done.</p>`;
+      return;
+    }
+    enterFocus("Final task");
+    view.innerHTML = `<a class="back" href="#home">← All lessons</a>
+      <div style="max-width:820px"><div class="kicker">Final task</div><h1>Explain a topic on camera</h1>
+      <p class="lede">You'll be given one topic from the unit. Record yourself explaining what you understand about it.</p>
+      <div class="two mt"><div><h3>The rules</h3><ul class="small" style="padding-left:18px;color:var(--ink-2)"><li>Your topic is chosen for you and stays the same if you come back.</li><li>Recording stops by itself at 1 minute 30 seconds.</li><li>Watch it back. You can retry as many times as you like.</li><li>You can submit only once.</li></ul></div>
+        <div><h3>A good explanation</h3><ul class="small" style="padding-left:18px;color:var(--ink-2)"><li>Says what the topic means in your own words.</li><li>Gives an example from real life or the lessons.</li><li>Says what you, or anyone, should do about it.</li><li>Is recorded somewhere quiet, facing the light.</li></ul></div></div>
+      <div id="stage" class="mt-l"><button class="btn" id="draw">Show my topic</button><p class="small muted mt-s">Your browser will ask for the camera and microphone. Choose Allow.</p></div></div>`;
+    $("#draw").onclick = drawTopic;
+  }
+  async function drawTopic() {
+    const stage = $("#stage"); stage.innerHTML = `<div class="topic spin" id="fl">…</div>`;
+    let r; try { r = await api("drawTopic", { token: S.token }); } catch (e) { if (e.auth) return logout(); stage.innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; return; }
+    F.topic = r.topic; S.state.final.topic = r.topic;
+    const fl = $("#fl"), pool = r.pool; let k = 0, n = 0;
+    const spin = () => { fl.textContent = pool[k++ % pool.length]; if (++n < 24) setTimeout(spin, 50 + n * 7); else { fl.classList.remove("spin"); fl.textContent = F.topic.title; setTimeout(showRecorder, 900); } };
+    spin();
+  }
+  function showRecorder() {
+    const t = F.topic, max = C.VIDEO_SECONDS || 90;
+    $("#stage").innerHTML = `<div class="kicker">Your topic · ${esc(t.lesson)}</div><div class="topic">${esc(t.title)}</div><p class="mt" style="color:var(--ink-2)">${esc(t.hint)}</p>
+      <div class="cam"><video id="cam" class="mirror" autoplay muted playsinline></video><div class="live" id="live" hidden>REC <span id="lt">0:00</span></div></div>
+      <div class="bar mt"><i id="tb"></i></div><div class="row between mt-s"><span class="clock" id="tt">0:00</span><span class="small muted">limit ${clock(max)}</span></div>
+      <div id="recMsg"></div><div class="row mt" id="ctl"><button class="btn red" id="recBtn" disabled>Start recording</button></div>`;
+    startCamera();
+  }
+  async function startCamera() {
+    const msg = $("#recMsg");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { msg.innerHTML = `<div class="msg bad">This browser can't record video. Use Chrome, Edge or Safari.</div>`; return; }
+    pauseFocus(30000);
+    try {
+      F.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: "user" }, audio: { echoCancellation: true, noiseSuppression: true } });
+      pauseFocus(1500);
+      const v = $("#cam"); v.srcObject = F.stream; v.muted = true; v.controls = false; v.classList.add("mirror");
+      const rb = $("#recBtn"); rb.disabled = false; rb.onclick = startRecording;
+    } catch (e) {
+      pauseFocus(1500);
+      msg.innerHTML = `<div class="msg bad">The camera or microphone couldn't be opened (${esc(e.name || "error")}). Click the camera icon in the address bar, choose Allow, then <button class="btn link" id="again">try again</button>.</div>`;
+      $("#again").onclick = startCamera;
+    }
+  }
+  function pickMime() { const o = ["video/webm;codecs=vp8,opus", "video/webm", "video/mp4;codecs=avc1,mp4a", "video/mp4"]; return o.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || ""; }
+  function startRecording() {
+    if (S.state.user.status === "locked") return;
+    const max = C.VIDEO_SECONDS || 90; F.chunks = []; F.mime = pickMime();
+    try { F.rec = new MediaRecorder(F.stream, F.mime ? { mimeType: F.mime, videoBitsPerSecond: 600000, audioBitsPerSecond: 64000 } : undefined); } catch (e) { F.rec = new MediaRecorder(F.stream); }
+    F.rec.ondataavailable = e => { if (e.data && e.data.size) F.chunks.push(e.data); };
+    F.rec.onstop = finishRecording;
+    const t0 = Date.now(); F.rec.start(1000); $("#live").hidden = false;
+    $("#ctl").innerHTML = `<button class="btn" id="stopBtn">Stop</button>`; $("#stopBtn").onclick = () => F.rec.stop();
+    F.timer = setInterval(() => {
+      const s = Math.min(max, (Date.now() - t0) / 1000); F.secs = s;
+      $("#tt").textContent = clock(s); $("#lt").textContent = clock(s); $("#tb").style.width = (s / max * 100) + "%";
+      if (s >= max && F.rec.state === "recording") F.rec.stop();
+    }, 200);
+  }
+  function finishRecording() {
+    clearInterval(F.timer); F.timer = null;
+    const type = (F.rec && F.rec.mimeType) || F.mime || "video/webm";
+    F.blob = new Blob(F.chunks, { type: type.split(";")[0] });
+    if (F.url) URL.revokeObjectURL(F.url); F.url = URL.createObjectURL(F.blob);
+    if (F.stream) { F.stream.getTracks().forEach(t => t.stop()); F.stream = null; }
+    const v = $("#cam"); if (!v) return;
+    v.srcObject = null; v.src = F.url; v.muted = false; v.controls = true; v.classList.remove("mirror"); v.play().catch(() => { });
+    $("#live").hidden = true;
+    $("#recMsg").innerHTML = `<div class="msg">Watch your recording (${Math.round(F.secs)} seconds). If you're happy with it, submit it. If not, record again.</div>`;
+    $("#ctl").innerHTML = `<button class="btn line" id="retry">Record again</button><button class="btn" id="send">Submit this video</button>`;
+    $("#retry").onclick = async () => { if (await confirmBox("Record again?", "This recording will be deleted.", "Record again")) { if (F.url) URL.revokeObjectURL(F.url); F.url = null; showRecorder(); } };
+    $("#send").onclick = submitVideo;
+  }
+  async function submitVideo() {
+    if (!F.blob || !F.blob.size) return toast("No recording found. Record again.");
+    if (F.blob.size > 38 * 1048576) return toast("This video is too large. Record a shorter one.");
+    if (!(await confirmBox("Submit your video?", "You can only submit once, so make sure you've watched it.", "Submit"))) return;
+    const b = $("#send"); busy(b, true, "Uploading — keep this page open"); $("#retry").disabled = true;
+    try {
+      const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(F.blob); });
+      const ext = F.blob.type.indexOf("mp4") >= 0 ? ".mp4" : ".webm";
+      const r = await api("submitVideo", { token: S.token, video: { name: "final" + ext, mime: F.blob.type, data }, seconds: Math.round(F.secs) });
+      S.state = r.state; toast("Video submitted.", 4000); vFinal();
+    } catch (e) { busy(b, false); $("#retry").disabled = false; if (e.auth) return logout(); $("#recMsg").innerHTML = `<div class="msg bad">${esc(e.message)} Your recording is still here — try submitting again.</div>`; }
+  }
+
+  /* ================= ADMIN ================= */
+  async function adminApi(action, data) {
+    try { return await api(action, Object.assign({ token: S.admin }, data || {})); }
+    catch (e) { if (e.auth) { S.admin = null; store.del("dc8_admin"); toast("Please sign in again."); go("#login/teacher"); } throw e; }
+  }
+  async function vAdmin(keep) {
+    header();
+    if (!keep || !S.A) view.innerHTML = `<p class="muted"><span class="spinner"></span> Loading…</p>`;
+    try { const d = await adminApi("adminData"); S.A = Object.assign(S.A || { cls: "All", tab: "students", task: "", q: "" }, { d }); }
+    catch (e) { if (!S.admin) return; view.innerHTML = `<h2>Couldn't load the dashboard</h2><p class="muted mt-s">${esc(e.message)}</p><button class="btn mt" id="rt">Try again</button>`; $("#rt").onclick = () => vAdmin(); return; }
+    drawAdmin();
+    if (S.adminMust) { S.adminMust = false; changeAdminPw(true); }
+  }
+  function latest(email, task) { let hit = null; S.A.d.subs.forEach(s => { if (s.email === email && s.task === task) hit = s; }); return hit; }
+  function lessonMark(u, l) {
+    const req = S.A.d.required[l] || [], st = req.map(t => latest(u.email, t));
+    const done = st.filter(s => s && s.status === "submitted").length, ret = st.some(s => s && s.status === "returned");
+    return `<span class="${ret ? "ret" : done === req.length ? "done" : done ? "part" : ""}" title="Lesson ${l.slice(1)}: ${done} of ${req.length}${ret ? ", returned" : ""}">${l.slice(1)}</span>`;
+  }
+  const finalOf = email => S.A.d.videos.find(v => v.email === email && v.status === "submitted");
+  function drawAdmin() {
+    const A = S.A, d = A.d, cls = A.cls, inCls = x => cls === "All" || x.cls === cls;
+    const users = d.users.filter(u => inCls(u) && (!A.q || (u.name + " " + u.email).toLowerCase().includes(A.q.toLowerCase()))).sort((a, b) => a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name));
+    const online = d.users.filter(u => inCls(u) && u.lastSeen && Date.now() - new Date(u.lastSeen) < 60000).length;
+    const viol = (d.violations || []).filter(inCls);
+    view.innerHTML = `<div class="row between"><div><div class="kicker">Administrator</div><h1>Digital Citizenship</h1></div>
+        <div class="row"><button class="btn line sm" id="rf">Refresh</button><a class="btn line sm" href="${esc(d.sheetUrl)}" target="_blank" rel="noopener">Google Sheet</a><a class="btn line sm" href="${esc(d.folderUrl)}" target="_blank" rel="noopener">Drive folder</a><button class="btn line sm" id="cpw">Change password</button></div></div>
+      <div class="figures"><div><b>${d.users.filter(inCls).length}</b><span>Students · ${online} online</span></div><div><b>${d.subs.filter(inCls).length}</b><span>Submissions</span></div><div><b>${d.videos.filter(v => v.status === "submitted" && inCls(v)).length}</b><span>Final videos</span></div><div><b>${d.users.filter(u => inCls(u) && u.status === "locked").length}</b><span>Locked screens</span></div></div>
+      <div class="row between"><div class="pills" id="ctabs"><button data-c="All" class="${cls === "All" ? "on" : ""}">All classes</button>${d.classes.map(c => `<button data-c="${c}" class="${cls === c ? "on" : ""}">${c} · ${d.users.filter(u => u.cls === c).length}</button>`).join("")}</div>
+        <div class="row"><button class="btn red sm" id="lockC">Lock ${cls === "All" ? "all screens" : cls}</button><button class="btn line sm" id="unlockC">Unlock ${cls === "All" ? "all screens" : cls}</button></div></div>
+      <div class="tabs-line mt" id="vtabs"><button data-v="students" class="${A.tab === "students" ? "on" : ""}">Students</button><button data-v="subs" class="${A.tab === "subs" ? "on" : ""}">Submissions</button><button data-v="videos" class="${A.tab === "videos" ? "on" : ""}">Final videos</button><button data-v="focus" class="${A.tab === "focus" ? "on" : ""}">Focus log${viol.length ? ` (${viol.length})` : ""}</button></div>
+      <div id="pane" class="mt"></div>`;
+    $("#rf").onclick = () => vAdmin(true); $("#cpw").onclick = () => changeAdminPw(false);
+    view.querySelectorAll("#ctabs button").forEach(b => b.onclick = () => { A.cls = b.dataset.c; drawAdmin(); });
+    view.querySelectorAll("#vtabs button").forEach(b => b.onclick = () => { A.tab = b.dataset.v; drawAdmin(); });
+    $("#lockC").onclick = () => bulkLock(true); $("#unlockC").onclick = () => bulkLock(false);
+    if (A.tab === "students") paneStudents(users); else if (A.tab === "subs") paneSubs(); else if (A.tab === "videos") paneVideos(); else paneFocus(viol);
+  }
+  async function bulkLock(lock) {
+    const cls = S.A.cls, who = cls === "All" ? "every student" : "everyone in " + cls;
+    if (lock && !(await confirmBox(`Lock ${who}?`, "Their screens lock within about 15 seconds and stay locked until you unlock them.", "Lock", true))) return;
+    try { const r = await adminApi("adminAction", cls === "All" ? { op: lock ? "lockAll" : "unlockAll" } : { op: lock ? "lockClass" : "unlockClass", cls }); toast(`${lock ? "Locked" : "Unlocked"} ${r.count} student(s).`); vAdmin(true); } catch (e) { toast(e.message); }
+  }
+  function paneStudents(users) {
+    const max = S.A.d.maxWarnings || 3;
+    $("#pane").innerHTML = `<input class="input" id="q" placeholder="Search by name or email" value="${esc(S.A.q)}" style="max-width:320px">
+      ${users.length ? `<div class="tbl-wrap mt"><table class="tbl"><tr><th>Student</th><th>Class</th><th>Lessons</th><th>Final</th><th>Warnings</th><th>Status</th><th>Last seen</th><th></th></tr>
+      ${users.map(u => { const fv = finalOf(u.email), on = u.lastSeen && Date.now() - new Date(u.lastSeen) < 60000; return `<tr class="${u.status === "locked" ? "locked" : ""}">
+        <td><b>${esc(u.name)}</b><div class="small muted">${esc(u.email)}</div></td><td>${esc(u.cls)}</td>
+        <td><div class="marks">${["L1", "L2", "L3", "L4", "L5"].map(l => lessonMark(u, l)).join("")}</div></td>
+        <td>${fv ? `<span class="status done" title="${esc(fv.topic)}">${fv.secs}s</span>` : `<span class="muted">—</span>`}</td>
+        <td>${u.strikes ? `<span class="status ${u.strikes >= max ? "ret" : "open"}">${u.strikes} / ${max}</span>` : `<span class="muted">0</span>`}</td>
+        <td>${u.status === "locked" ? `<span class="status ret">Locked${u.lockReason === "auto" ? " (auto)" : ""}</span>` : `<span class="status done">Active</span>`}${u.mustChange ? `<div class="small muted">temp password</div>` : ""}</td>
+        <td class="small">${on ? `<span class="on-dot"></span>online` : esc(ago(u.lastSeen))}</td>
+        <td><div class="menu-wrap"><button class="btn line sm" data-menu="${esc(u.email)}">Manage</button></div></td></tr>`; }).join("")}</table></div>` : `<p class="muted mt">No students ${S.A.cls === "All" ? "have registered yet" : "in " + S.A.cls + " yet"}.</p>`}
+      <p class="small muted mt">Lesson boxes: green = complete, yellow = started, red = returned for redo. A student is locked automatically at ${max} warnings.</p>`;
+    const q = $("#q"); q.oninput = () => { S.A.q = q.value; const pos = q.selectionStart; drawAdmin(); const nq = $("#q"); nq.focus(); nq.setSelectionRange(pos, pos); };
+    $("#pane").querySelectorAll("[data-menu]").forEach(b => b.onclick = e => { e.stopPropagation(); openMenu(b, S.A.d.users.find(u => u.email === b.dataset.menu)); });
+  }
+  function openMenu(btn, u) {
+    document.querySelectorAll(".menu").forEach(m => m.remove());
+    const m = document.createElement("div"); m.className = "menu";
+    m.innerHTML = `<button data-a="work">View work</button><button data-a="${u.status === "locked" ? "unlock" : "lock"}">${u.status === "locked" ? "Unlock screen" : "Lock screen"}</button><button data-a="reset">Reset password</button><button data-a="move">Move to another class</button>${finalOf(u.email) ? `<button data-a="final">Allow a new final video</button>` : ""}<button data-a="del" class="danger">Delete account</button>`;
+    btn.parentElement.appendChild(m);
+    const close = () => { m.remove(); document.removeEventListener("click", close); }; setTimeout(() => document.addEventListener("click", close), 0);
+    m.onclick = e => { const a = e.target.dataset.a; if (!a) return; close(); studentAction(a, u); };
+  }
+  async function studentAction(a, u) {
+    try {
+      if (a === "work") return showWork(u);
+      if (a === "lock" || a === "unlock") { await adminApi("adminAction", { op: a, email: u.email }); toast(`${a === "lock" ? "Locked" : "Unlocked"} ${u.name}.${a === "unlock" ? " Warnings reset to 0." : ""}`); return vAdmin(true); }
+      if (a === "reset") {
+        if (!(await confirmBox(`Reset ${u.name}'s password?`, "They are signed out and must use a temporary password, then choose a new one.", "Reset password"))) return;
+        const r = await adminApi("adminAction", { op: "resetPassword", email: u.email });
+        const m = modal(`<h2>Temporary password</h2><p class="mt-s" style="color:var(--ink-2)">Give this to ${esc(u.name)}. They choose a new password when they sign in.</p><div class="pw mt">${esc(r.tempPassword)}</div><div class="row between mt"><button class="btn line" id="cp">Copy</button><button class="btn" id="ok">Done</button></div>`);
+        m.el.querySelector("#cp").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(r.tempPassword) : Promise.reject()).then(() => toast("Copied.")).catch(() => { }); };
+        m.el.querySelector("#ok").onclick = () => { m.close(); vAdmin(true); };
+        return;
+      }
+      if (a === "move") {
+        const m = modal(`<h2>Move ${esc(u.name)}</h2><div class="field"><label for="mc">New class</label><select class="input" id="mc">${S.A.d.classes.map(c => `<option ${c === u.cls ? "selected" : ""}>${c}</option>`).join("")}</select></div><div class="row right mt"><button class="btn line" id="x">Cancel</button><button class="btn" id="ok">Move</button></div>`);
+        m.el.querySelector("#x").onclick = m.close;
+        m.el.querySelector("#ok").onclick = async () => { const c = m.el.querySelector("#mc").value; m.close(); await adminApi("adminAction", { op: "moveClass", email: u.email, cls: c }); toast(`Moved to ${c}.`); vAdmin(true); };
+        return;
+      }
+      if (a === "final") { if (!(await confirmBox("Allow a new final video?", `${esc(u.name)}'s current video stays in Drive, marked as reset. They record again with the same topic.`, "Allow"))) return; await adminApi("adminAction", { op: "resetFinal", email: u.email }); toast("They can record again."); return vAdmin(true); }
+      if (a === "del") { if (!(await confirmBox(`Delete ${u.name}'s account?`, "They will need to register again. Their past work stays in the Google Sheet and Drive.", "Delete", true))) return; await adminApi("adminAction", { op: "deleteUser", email: u.email }); toast("Account deleted."); return vAdmin(true); }
+    } catch (e) { toast(e.message); }
+  }
+  function showWork(u) {
+    const fv = S.A.d.videos.filter(v => v.email === u.email), viol = (S.A.d.violations || []).filter(v => v.email === u.email);
+    const m = modal(`<div class="row between"><div><div class="kicker">${esc(u.cls)}</div><h2>${esc(u.name)}</h2><div class="small muted">${esc(u.email)} · registered ${esc(fmt(u.created))}</div></div><button class="btn line sm" id="x">Close</button></div>
+      ${LS.map(l => `<h3 class="mt-l">Lesson ${l.num}: ${esc(l.title)}</h3>${l.tasks.map(t => { const s = latest(u.email, t.id); return `<div class="work-task"><div class="row between"><b>${esc(t.title)}</b>${s ? (s.status === "returned" ? `<span class="status ret">Returned</span>` : `<span class="status done">${esc(fmt(s.at))}</span>`) : `<span class="status lock">Not submitted</span>`}</div>
+        ${s ? `<div class="row mt-s"><button class="btn line sm" data-view="${s.id}" data-task="${t.id}">Read answers</button>${s.files.map((f, i) => `<a class="btn line sm" href="${esc(f)}" target="_blank" rel="noopener">Attachment ${i + 1}</a>`).join("")}${s.status !== "returned" ? `<button class="btn line sm" data-ret="${s.id}">Return for redo</button>` : ""}</div>${s.note ? `<p class="small muted mt-s">Your note: ${esc(s.note)}</p>` : ""}<div data-ans="${s.id}"></div>` : ""}</div>`; }).join("")}`).join("")}
+      <h3 class="mt-l">Final video</h3>${fv.length ? fv.map(v => `<div class="vid mt-s"><div class="ph" data-play="${esc(v.fileId)}">Play video</div><div class="m"><b>${esc(v.topic)}</b> · ${v.secs}s · ${esc(fmt(v.at))}${v.status === "reset" ? " · reset" : ""} · <a href="${esc(v.url)}" target="_blank" rel="noopener">Open in Drive</a></div></div>`).join("") : `<p class="muted">Not submitted yet.</p>`}
+      <h3 class="mt-l">Focus warnings</h3>${viol.length ? `<table class="tbl mt-s"><tr><th>When</th><th>Page</th><th>What happened</th></tr>${viol.slice().reverse().map(v => `<tr><td class="small">${esc(fmt(v.at))}</td><td class="small">${esc(v.page)}</td><td class="small">${esc(v.reason)}</td></tr>`).join("")}</table>` : `<p class="muted">None.</p>`}`, "wide");
+    m.el.querySelector("#x").onclick = m.close;
+    wireVideoPlay(m.el);
+    m.el.querySelectorAll("[data-view]").forEach(b => b.onclick = async () => {
+      const box = m.el.querySelector(`[data-ans="${b.dataset.view}"]`); if (box.innerHTML) { box.innerHTML = ""; return; }
+      box.innerHTML = `<span class="spinner"></span>`;
+      try { const r = await adminApi("adminSubmission", { id: b.dataset.view }); box.innerHTML = renderAnswers(TASKS[b.dataset.task], r.answers); } catch (e) { box.innerHTML = `<p class="small">${esc(e.message)}</p>`; }
+    });
+    m.el.querySelectorAll("[data-ret]").forEach(b => b.onclick = () => returnTask(b.dataset.ret, () => { m.close(); vAdmin(true).then(() => showWork(u)); }));
+  }
+  function returnTask(id, after) {
+    const m = modal(`<h2>Return for redo</h2><p class="mt-s" style="color:var(--ink-2)">The student must resubmit this task. Later lessons stay closed until they do.</p><div class="field"><label for="nt">Note to the student (optional)</label><textarea class="input" id="nt"></textarea></div><div class="row right mt"><button class="btn line" id="x">Cancel</button><button class="btn" id="ok">Return task</button></div>`);
+    m.el.querySelector("#x").onclick = m.close;
+    m.el.querySelector("#ok").onclick = async () => { const note = m.el.querySelector("#nt").value; m.close(); try { await adminApi("adminAction", { op: "returnTask", id, note }); toast("Task returned."); after && after(); } catch (e) { toast(e.message); } };
+  }
+  function wireVideoPlay(root) { root.querySelectorAll("[data-play]").forEach(p => p.onclick = () => { const f = document.createElement("iframe"); f.src = `https://drive.google.com/file/d/${encodeURIComponent(p.dataset.play)}/preview`; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; p.replaceWith(f); }); }
+  function paneSubs() {
+    const A = S.A, d = A.d, subs = d.subs.filter(s => (A.cls === "All" || s.cls === A.cls) && (!A.task || s.task === A.task)).slice().reverse();
+    $("#pane").innerHTML = `<div class="row"><select class="input" id="tk" style="max-width:380px"><option value="">All tasks</option>${Object.keys(TASKS).map(id => `<option value="${id}" ${A.task === id ? "selected" : ""}>${esc(d.titles[id] || TASKS[id].title)}</option>`).join("")}</select><span class="small muted">${subs.length} submission(s), newest first</span></div>
+      ${subs.length ? `<div class="tbl-wrap mt"><table class="tbl"><tr><th>When</th><th>Class</th><th>Student</th><th>Task</th><th>Status</th><th></th></tr>${subs.slice(0, 400).map(s => `<tr><td class="small">${esc(fmt(s.at))}</td><td>${esc(s.cls)}</td><td><b>${esc(s.name)}</b></td><td class="small">${esc(s.title)}${s.files.length ? ` · ${s.files.length} attachment(s)` : ""}</td><td>${s.status === "returned" ? `<span class="status ret">Returned</span>` : `<span class="status done">Submitted</span>`}</td><td class="row"><button class="btn line sm" data-v="${s.id}" data-t="${s.task}" data-n="${esc(s.name)}">Read</button>${s.status !== "returned" ? `<button class="btn line sm" data-r="${s.id}">Return</button>` : ""}</td></tr>`).join("")}</table></div>` : `<p class="muted mt">No submissions yet.</p>`}`;
+    $("#tk").onchange = e => { A.task = e.target.value; drawAdmin(); };
+    $("#pane").querySelectorAll("[data-v]").forEach(b => b.onclick = async () => {
+      const m = modal(`<div class="row between"><h2>${esc(b.dataset.n)} — ${esc(TASKS[b.dataset.t].title)}</h2><button class="btn line sm" id="x">Close</button></div><div id="ab" class="mt"><span class="spinner"></span></div>`, "wide");
+      m.el.querySelector("#x").onclick = m.close;
+      try { const r = await adminApi("adminSubmission", { id: b.dataset.v }); m.el.querySelector("#ab").innerHTML = renderAnswers(TASKS[b.dataset.t], r.answers); } catch (e) { m.el.querySelector("#ab").textContent = e.message; }
+    });
+    $("#pane").querySelectorAll("[data-r]").forEach(b => b.onclick = () => returnTask(b.dataset.r, () => vAdmin(true)));
+  }
+  function paneVideos() {
+    const A = S.A, vids = A.d.videos.filter(v => v.status === "submitted" && (A.cls === "All" || v.cls === A.cls)).sort((a, b) => a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name));
+    const by = {}; vids.forEach(v => (by[v.cls] = by[v.cls] || []).push(v));
+    $("#pane").innerHTML = vids.length ? Object.keys(by).sort().map(c => `<h3 class="mt">${esc(c)} <span class="muted small">(${by[c].length})</span></h3><div class="cards3 mt-s">${by[c].map(v => `<div class="vid"><div class="ph" data-play="${esc(v.fileId)}">Play</div><div class="m"><b>${esc(v.name)}</b><div class="small muted">${esc(v.topic)} · ${v.secs}s</div><div class="small muted">${esc(fmt(v.at))} · <a href="${esc(v.url)}" target="_blank" rel="noopener">Drive</a></div></div></div>`).join("")}</div>`).join("") : `<p class="muted">No final videos yet.</p>`;
+    wireVideoPlay($("#pane"));
+  }
+  function paneFocus(viol) {
+    $("#pane").innerHTML = viol.length ? `<p class="small muted">Each time a student leaves a lesson or task page, switches tabs, exits full screen or tries developer tools. Newest first.</p><div class="tbl-wrap mt"><table class="tbl"><tr><th>When</th><th>Class</th><th>Student</th><th>Page</th><th>What happened</th><th>Warning</th></tr>${viol.slice().reverse().slice(0, 500).map(v => `<tr><td class="small">${esc(fmt(v.at))}</td><td>${esc(v.cls)}</td><td><b>${esc(v.name)}</b></td><td class="small">${esc(v.page)}</td><td class="small">${esc(v.reason)}</td><td>${esc(v.n)}</td></tr>`).join("")}</table></div>` : `<p class="muted">No warnings recorded.</p>`;
+  }
+  function changeAdminPw(must) {
+    const m = modal(`<h2>${must ? "Set your admin password" : "Change admin password"}</h2>${must ? `<p class="mt-s" style="color:var(--ink-2)">You signed in with the setup password. Choose a new password only you know.</p>` : ""}
+      <div class="field"><label for="a1">New password</label><input class="input" id="a1" type="password" autocomplete="new-password"><span class="hint">At least 8 characters.</span></div>
+      <div class="field"><label for="a2">Confirm</label><input class="input" id="a2" type="password" autocomplete="new-password"></div><div id="am"></div>
+      <div class="row right mt">${must ? "" : `<button class="btn line" id="x">Cancel</button>`}<button class="btn" id="ok">Save</button></div>`);
+    const x = m.el.querySelector("#x"); if (x) x.onclick = m.close;
+    m.el.querySelector("#ok").onclick = async () => {
+      const a = m.el.querySelector("#a1").value, b = m.el.querySelector("#a2").value, am = m.el.querySelector("#am");
+      if (a.length < 8) return am.innerHTML = `<div class="msg bad">Use at least 8 characters.</div>`;
+      if (a !== b) return am.innerHTML = `<div class="msg bad">The passwords don't match.</div>`;
+      try { await adminApi("adminAction", { op: "changeAdminPassword", newPassword: a }); m.close(); toast("Admin password saved."); } catch (e) { am.innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; }
+    };
+  }
+  setInterval(() => { if (S.admin && location.hash.startsWith("#admin") && document.visibilityState === "visible" && !document.querySelector(".overlay") && !document.querySelector(".menu") && document.activeElement && document.activeElement.id !== "q") vAdmin(true); }, 45000);
+
+  route();
+})();
+
+</script>
+</body>
+</html>
